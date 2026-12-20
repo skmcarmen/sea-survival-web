@@ -227,13 +227,35 @@ input[type="file"].visually-hidden{position:absolute;width:1px;height:1px;opacit
 .trade-form select,.trade-form input{width:100%;padding:8px;border:1px solid #bbb;border-radius:6px;font:inherit;min-height:40px;background:#fff;color:var(--ink)}
 .trade-form button{grid-column:1/-1}
 .rank-num{display:inline-block;min-width:26px;font-weight:700;color:var(--accent)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tabs button{padding:6px 11px;min-height:36px;font-size:13.5px}
+.tabs button.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.subgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.mini-card{border:1px solid var(--line);border-radius:6px;padding:10px}
+.mini-card b{display:block;margin-bottom:3px}
+.mini-card .row-meta{font-size:13px;color:var(--muted)}
+.mini-card button{margin-top:7px;padding:5px 10px;font-size:13px;min-height:36px}
+.boss-box{border:1px solid #d8a7a7;border-radius:6px;padding:12px;margin:10px 0}
+.boss-name{font-size:18px;font-weight:700;color:#7a2d2d}
+.inline-form{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.inline-form input{flex:1;min-width:140px;padding:9px;border:1px solid #bbb;border-radius:6px;font:inherit;min-height:40px}
+.dex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px}
+.dex-item{border:1px solid var(--line);border-radius:6px;padding:7px 8px;font-size:13px}
+.dex-item.missing{color:var(--muted);border-style:dashed}
+.dex-item.r3{border-color:#c98a2d;background:#fdf6e3}
+.buff-line{border:1px solid #9fc4ae;border-radius:6px;padding:7px 10px;margin:6px 0;color:var(--good)}
+.visit-overlay{position:fixed;inset:0;z-index:60;background:rgba(34,34,34,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+.visit-card{background:#fff;border:1px solid var(--line);border-radius:8px;max-width:480px;width:100%;padding:22px;max-height:88vh;overflow-y:auto}
+.visit-card h2{margin:0 0 8px;font-size:20px;word-break:break-word}
+.visit-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.countdown{font-weight:700;color:var(--accent)}
 @media (max-width:680px){
   .layout{display:flex;flex-direction:column;padding:10px}
   .col{display:contents}
-  .panel-stage{order:1}.panel-sea{order:2}.panel-me{order:3}.panel-chat{order:4}
-  .panel-online{order:5}.panel-rank{order:6}.panel-trade{order:7}.panel-log{order:8}
-  .panel-map{order:9}.panel-attr{order:10}.panel-tools{order:11}.panel-bag{order:12}
-  .panel-quests{order:13}.panel-facility{order:14}.panel-journal{order:15}
+  .panel-stage{order:1}.panel-sea{order:2}.panel-world{order:3}.panel-me{order:4}.panel-chat{order:5}
+  .panel-online{order:6}.panel-social{order:7}.panel-rank{order:8}.panel-trade{order:9}.panel-log{order:10}
+  .panel-map{order:11}.panel-life{order:12}.panel-attr{order:13}.panel-tools{order:14}.panel-bag{order:15}
+  .panel-quests{order:16}.panel-facility{order:17}.panel-journal{order:18}
   .stage-scene{height:196px}
   .stage-raft{width:140px}
   .stage-rod{width:92px}
@@ -258,7 +280,7 @@ input[type="file"].visually-hidden{position:absolute;width:1px;height:1px;opacit
     <p>一夜之間，陸地消失了。所有人醒來時，都漂流在同一片沒有邊際的海上，身邊只有一隻木筏，和一個與現實時間同步的求生系統。</p>
     <p>現實入夜，海怪便開始圍繞木筏；現實午夜，世界進入新的一日，每日任務重置。釣魚、打撈寶箱、擴建木筏、探索更深的海域——傳聞深海禁區之外有一座仍在運作的歸航燈塔，集齊 10 片線索碎片，或許能拼出航線。而你首先要活下去。</p>
     <p>每位求生者醒來時都會隨機覺醒一種天賦——可能是漁夫之手、夜航者，也可能是傳說中的海洋眷顧。升到 Lv5 與 Lv10 時，還會再覺醒新的天賦。</p>
-    <p>這是多人版：世界頻道、在線玩家、排行榜與玩家交易都是真連線，其他求生者會與你在同一片海上漂流。</p>
+    <p>這是多人版：世界頻道、在線玩家、排行榜與玩家交易都是真連線。每日 21:00–21:30（UTC+8）深海巨獸現身，全服合力討伐；還有公會、救援、決鬥、送禮、釣魚圖鑑、烹飪、木筏裝修種植、登島基地與歸航燈塔遠征，全部跟現實時間運行。</p>
     <label for="nameInput">求生者暱稱</label>
     <input id="nameInput" type="text" maxlength="16" placeholder="例如：阿海船長" autocomplete="off">
     <button id="joinBtn" class="primary big" disabled>連接伺服器中…</button>
@@ -346,6 +368,10 @@ input[type="file"].visually-hidden{position:absolute;width:1px;height:1px;opacit
       <div id="eventCard"></div>
       <div class="actions" id="actions"></div>
     </section>
+    <section class="panel panel-world">
+      <h2>世界活動（跟現實時間 UTC+8）</h2>
+      <div id="worldPanel"></div>
+    </section>
     <section class="panel panel-map">
       <h2>漂流海圖</h2>
       <div id="mapNodes" class="map-nodes"></div>
@@ -354,6 +380,10 @@ input[type="file"].visually-hidden{position:absolute;width:1px;height:1px;opacit
       <h2>屬性與技能</h2>
       <div id="attrPanel"></div>
       <div id="skillPanel" class="actions"></div>
+    </section>
+    <section class="panel panel-life">
+      <h2>生活與成長</h2>
+      <div id="lifePanel"></div>
     </section>
     <section class="panel panel-facility">
       <h2>木筏設施</h2>
@@ -408,6 +438,22 @@ input[type="file"].visually-hidden{position:absolute;width:1px;height:1px;opacit
       <div id="tradeList"><p class="mp-empty">連接中…</p></div>
       <p class="hint">掛單時資源即時扣除；取消掛單會退回。成交後賣家自動收到貝殼幣（離線時下次上線入帳）。</p>
     </section>
+    <section class="panel panel-social">
+      <h2>公會與社交</h2>
+      <div id="socialPanel"></div>
+      <form id="guildCreateForm" class="inline-form hidden">
+        <input id="guildNameInput" maxlength="20" placeholder="公會名稱（建立需貝殼幣 100）" autocomplete="off">
+        <button type="submit" class="primary">建立公會</button>
+      </form>
+      <div id="guildChatBox" class="hidden">
+        <h3>公會聊天</h3>
+        <div id="guildChat" class="stage-log"></div>
+        <form id="guildChatForm" class="chat-form">
+          <input id="guildChatInput" maxlength="200" placeholder="向公會成員說話……" autocomplete="off">
+          <button type="submit" class="primary">送出</button>
+        </form>
+      </div>
+    </section>
     <section class="panel log-panel panel-log">
       <h2>求生紀錄</h2>
       <div id="log" class="log"></div>
@@ -421,6 +467,14 @@ input[type="file"].visually-hidden{position:absolute;width:1px;height:1px;opacit
     <p class="hint" id="talentIntro">命運的洋流將一種天賦帶到你身上。</p>
     <div id="talentRevealList"></div>
     <button id="talentConfirmBtn" class="primary big" type="button">接受天賦</button>
+  </div>
+</div>
+<div id="visitOverlay" class="visit-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="visitTitle">
+  <div class="visit-card">
+    <h2 id="visitTitle">參觀木筏</h2>
+    <div id="visitBody"></div>
+    <div class="visit-actions" id="visitActions"></div>
+    <div class="visit-actions"><button id="visitCloseBtn" type="button">離開木筏</button></div>
   </div>
 </div>
 <div id="toast" class="toast hidden" role="status"></div>
@@ -499,6 +553,11 @@ const ACHIEVEMENTS = [
   { id: 'level10', name: '資深求生者', title: '資深求生者', cond: '角色升至 Lv10', check: (p) => p.level >= 10, reward: { coins: 150 } },
   { id: 'fragment5', name: '燈塔追尋者', title: '燈塔追尋者', cond: '收集燈塔碎片 5 片', check: (p) => (p.fragments || 0) >= 5, reward: { chest: 1 } },
   { id: 'fragment10', name: '歸航者', title: '歸航者', cond: '集齊燈塔碎片 10 片', check: (p) => (p.fragments || 0) >= 10, reward: { coins: 300, chest: 2 } },
+  { id: 'dex12', name: '魚類收藏家', title: '魚類收藏家', cond: '釣魚圖鑑收集 12 種', check: (p) => Object.keys(p.fishDex || {}).length >= 12, reward: { coins: 150 } },
+  { id: 'dex24', name: '海洋圖鑑大師', title: '海洋圖鑑大師', cond: '釣魚圖鑑集齊 24 種', check: (p) => Object.keys(p.fishDex || {}).length >= 24, reward: { coins: 500, chest: 2 } },
+  { id: 'duel10', name: '海上決鬥者', title: '海上決鬥者', cond: '決鬥勝出 10 場', check: (p) => ((p.stats || {}).duelsWon || 0) >= 10, reward: { coins: 200 } },
+  { id: 'rescue5', name: '海上救援者', title: '海上救援者', cond: '救援其他求生者 5 次', check: (p) => ((p.stats || {}).rescues || 0) >= 5, reward: { coins: 200, chest: 1 } },
+  { id: 'expedition1', name: '歸航遠征者', title: '歸航遠征者', cond: '遠征擊敗燈塔守衛者', check: (p) => (p.expeditionWins || 0) >= 1, reward: { coins: 300 } },
 ];
 const WEATHERS = [
   { id: 'sunny', name: '晴朗', desc: '海面平靜，打撈木材 +1。' },
@@ -513,6 +572,56 @@ const PET_TYPES = [
   { id: 'turtle', name: '海龜', desc: (lv) => '受傷 -' + (1 + lv) },
   { id: 'cat', name: '海貓', desc: (lv) => '釣魚食物 +' + Math.ceil(lv / 2) },
 ];
+const FISH_SPECIES = [
+  ['沙甸魚',0],['鯖魚',0],['烏頭',0],['黃花魚',0],['海鱸',0],['魷魚',0],['飛魚',0],['石斑',0],
+  ['金槍魚',1],['劍魚',1],['月魚',1],['電鰻',1],['海馬',1],['紅鯛',1],['銀帶魚',1],['獅子魚',1],
+  ['藍鰭吞拿',2],['深海鮟鱇',2],['皇帶魚',2],['水晶蝦',2],['黑珍珠貝',2],['幽靈水母',2],
+  ['燈塔錦鯉',3],['海神金龍魚',3],
+].map(([name, rarity], i) => ({ id: 'fish' + i, name, rarity }));
+const FISH_RARITY_NAMES = ['普通','稀有','史詩','傳說'];
+const RECIPES = [
+  { id:'grilled', name:'烤魚串', cost:{food:2}, buff:'damage', value:0.15, minutes:30, desc:'傷害 +15%，30 分鐘' },
+  { id:'soup', name:'海鮮濃湯', cost:{food:3,water:1}, buff:'regen', value:2, minutes:60, desc:'每 5 分鐘回復生命 +2，60 分鐘' },
+  { id:'sashimi', name:'深海刺身', cost:{food:4}, buff:'exp', value:0.30, minutes:45, desc:'經驗 +30%，45 分鐘' },
+  { id:'stew', name:'漂流者燉鍋', cost:{food:3,water:2}, buff:'harvest', value:0.20, minutes:60, desc:'收穫 +20%，60 分鐘' },
+  { id:'omelette', name:'海島煎蛋', cost:{food:1,eggs:2}, buff:'damage', value:0.25, minutes:45, desc:'傷害 +25%，45 分鐘' },
+  { id:'porridge', name:'燈塔魚粥', cost:{food:2,water:2,eggs:1}, buff:'exp', value:0.50, minutes:60, desc:'經驗 +50%，60 分鐘' },
+  { id:'feast', name:'船長盛宴', cost:{food:6,water:2,eggs:2}, buff:'harvest', value:0.40, minutes:120, desc:'收穫 +40%，2 小時' },
+  { id:'elixir', name:'幸運魚湯', cost:{food:3,water:3}, buff:'luck', value:8, minutes:60, desc:'寶箱率 +8%，60 分鐘' },
+];
+const SET_DEFS = {
+  shark:{ name:'鯊魚套', two:'傷害 +10%', four:'傷害 +25%（取代 2 件效果）' },
+  lighthouse:{ name:'燈塔套', two:'寶箱率 +3%', four:'寶箱率 +8%，碎片掉落提升' },
+  merchant:{ name:'商人套', two:'開箱／擊退貝殼幣 +15%', four:'開箱／擊退貝殼幣 +35%' },
+  reef:{ name:'珊瑚套', two:'收穫 +10%', four:'收穫 +25%' },
+};
+const SET_IDS = Object.keys(SET_DEFS);
+const TALENT_EVOLVED = {
+  fisher_hand:'豐漁宗師', scavenger:'漂流物獵人', water_saver:'沙漠駱駝', big_eater:'饕餮', diligent:'永動機',
+  night_sailor:'暗夜領航者', shark_hunter:'深海獵手', lucky_star:'命運寵兒', tough:'鋼鐵之軀', merchant_nose:'海上富商', beast_tamer:'萬獸之友',
+  deep_child:'深淵之主', storm_friend:'風暴主宰', undying:'不滅之魂', enlightened:'大悟道者', craftsman:'神匠',
+  ocean_blessing:'海洋化身', lighthouse_keeper:'燈塔之主', sea_god_wrath:'海神降臨', chosen_one:'天命之子',
+};
+const SPECIAL_DAYS = [
+  { id:'typhoon', name:'颱風日', desc:'風浪猛烈：收穫 +20%，但海怪襲擊率上升。' },
+  { id:'redtide', name:'赤潮日', desc:'海水泛紅：釣魚食物大增，海怪更兇猛。' },
+  { id:'whale', name:'鯨魚遷徙日', desc:'鯨群引路：寶箱率 +5%，探索碎片機會提升。' },
+  { id:'harvest', name:'豐收洋流日', desc:'洋流帶來大量漂流物：所有收穫 +30%。' },
+  { id:'fogday', name:'濃霧日', desc:'霧鎖海面：寶箱率 -3%，但經驗 +20%。' },
+  { id:'calm', name:'風平浪靜日', desc:'海面安穩：海怪襲擊率減半，適合修整擴建。' },
+];
+const BOSS_NAMES = ['深海巨獸・克拉肯','霧海吞噬者','赤潮巨鯊','燈塔守衛者・影','幽靈船長亡魂','深淵章魚王','颱風之眼巨獸'];
+const HOME_DEFS = {
+  room:{ name:'小房間', desc:'生命上限 +10／級，木筏評分 +30／級' },
+  garden:{ name:'菜園', desc:'每級 2 個種植位，種菜約 2 小時收成' },
+  coop:{ name:'雞舍', desc:'每級可養 3 隻雞，每日生蛋' },
+  decor:{ name:'裝修佈置', desc:'木筏評分 +50／級，排行榜顯示' },
+};
+const BASE_DEFS = {
+  dock:{ name:'基地碼頭', desc:'每日木材產出 +4／級' },
+  farm:{ name:'島上農田', desc:'每日食物產出 +3／級' },
+  tower:{ name:'瞭望塔', desc:'每日貝殼幣 +15／級，偶有寶箱' },
+};
 const TALENT_RARITIES = [
   { name: '普通', chance: 0.50 },
   { name: '稀有', chance: 0.30 },
@@ -621,13 +730,19 @@ function newPlayer(name) {
     resources: { wood: 10, water: 6, food: 6, coins: 20, chest: 1 },
     tools, equipmentBag: [], equipped: {}, encounter: null, pendingEvent: null,
     questDate: todayKey(), quests: defaultQuests(),
-    stats: { fish: 0, chests: 0, monsters: 0, explores: 0 },
+    stats: { fish: 0, chests: 0, monsters: 0, explores: 0, duelsWon: 0, duelsLost: 0, rescues: 0, giftsSent: 0, bossDamage: 0 },
     alive: true, deaths: 0,
     attr: { str: 0, agi: 0, vit: 0, luk: 0 }, attrPoints: 3,
     energy: 50, maxEnergy: 50, skillReadyAt: {},
     facilities: { storage: 0, grill: 0, lookout: 0, trap: 0 },
     achievements: [], title: '', fragments: 0, pet: null, endingSeen: false,
     talents: [], talentRerollCount: 0, undyingUsedDate: '',
+    talentLevels: {}, fishDex: {}, dishes: {}, buffs: {}, eggs: 0,
+    home: { room: 0, garden: 0, coop: 0, decor: 0, crops: [], chickens: 0, lastEggDate: '' },
+    base: { owned: false, level: 0, facilities: { dock: 0, farm: 0, tower: 0 }, lastClaimDate: '' },
+    guildId: '', guildName: '', guildExtractDate: '', guildExtractAmount: 0,
+    duelDate: '', duelCount: 0, giftDate: '', giftCount: 0,
+    rescueDate: '', rescueCount: 0, bossClaimedDate: '', expedition: null, expeditionWins: 0, duelSeen: [],
   };
 }
 let S = null; // { player, chat, log }
@@ -652,7 +767,7 @@ function stageFishingResult(result) {
   showStageLoot(label, result.kind === 'chest', result.kind === 'chest' ? 3400 : 2100);
 }
 function stagePhase(p) {
-  if (p.encounter) return 'combat';
+  if (p.encounter || p.expedition) return 'combat';
   if (!p.alive) return 'dead';
   if (now() < stage.animUntil) return stage.animPhase;
   if (p.autoFish) {
@@ -701,7 +816,7 @@ function updateStage() {
   const autoText = !p.alive ? '自動釣魚：已停止（遇難中）' : p.encounter ? '自動釣魚：戰鬥中暫停' : p.autoFish ? '● 自動釣魚中' : '○ 自動釣魚：已停止';
   if (autoEl.textContent !== autoText) autoEl.textContent = autoText;
   autoEl.classList.toggle('on', !!(p.autoFish && p.alive && !p.encounter));
-  let status = STAGE_STATUS[phase] || STAGE_STATUS.idle;
+  let status = p.expedition && !p.encounter ? '終局遠征：燈塔守衛者擋在前方！在世界活動面板攻擊或撤退' : (STAGE_STATUS[phase] || STAGE_STATUS.idle);
   if (p.pendingEvent && phase !== 'combat' && phase !== 'dead') status += '（有劇情事件等待選擇）';
   if ($('stageStatus').textContent !== status) $('stageStatus').textContent = status;
   // 自動釣魚進度
@@ -727,7 +842,7 @@ function updateStage() {
     scene.classList.add('flash');
   }
   stage.prevHp = p.hp;
-  const monsterHp = p.encounter ? p.encounter.hp : null;
+  const monsterHp = p.encounter ? p.encounter.hp : p.expedition ? p.expedition.hp : null;
   if (monsterHp !== null && stage.prevMonsterHp !== null && monsterHp < stage.prevMonsterHp) {
     const mEl = $('stageMonster');
     mEl.classList.remove('hit');
@@ -737,9 +852,9 @@ function updateStage() {
   stage.prevMonsterHp = monsterHp;
   // 戰鬥面板
   const combat = $('stageCombat');
-  if (p.encounter) {
+  if (p.encounter || p.expedition) {
     combat.classList.remove('hidden');
-    const m = p.encounter;
+    const m = p.encounter || p.expedition;
     if ($('stageMonsterName').textContent !== m.name) $('stageMonsterName').textContent = m.name;
     $('stageMonsterHpFill').style.width = clamp((Math.max(0, m.hp) / m.maxHp) * 100, 0, 100) + '%';
     $('stageMonsterHpText').textContent = Math.max(0, m.hp) + '/' + m.maxHp;
@@ -748,8 +863,10 @@ function updateStage() {
     const lastCombat = S.log.find((l) => l.kind === 'combat' || l.kind === 'bad');
     const lastText = '最後動作：' + (lastCombat ? lastCombat.text : m.name + ' 正在圍繞木筏，攻擊力 ' + m.atk);
     if ($('stageLastAction').textContent !== lastText) $('stageLastAction').textContent = lastText;
-    $('stageFightBtn').onclick = () => act((pl) => Actions.fight(pl));
-    $('stageFleeBtn').onclick = () => act((pl) => Actions.flee(pl));
+    $('stageFightBtn').textContent = p.encounter ? '反擊！' : '攻擊守衛者！';
+    $('stageFleeBtn').textContent = p.encounter ? '逃走' : '撤退';
+    $('stageFightBtn').onclick = () => act((pl) => pl.encounter ? Actions.fight(pl) : Actions.attackExpedition(pl));
+    $('stageFleeBtn').onclick = () => act((pl) => pl.encounter ? Actions.flee(pl) : Actions.fleeExpedition(pl));
   } else {
     combat.classList.add('hidden');
   }
@@ -834,6 +951,36 @@ function ensureShape(p) {
   p.talents = [...new Set(toArray(p.talents).filter((id) => TALENT_BY_ID[id]))].slice(0, 3);
   if (typeof p.talentRerollCount !== 'number' || p.talentRerollCount < 0) p.talentRerollCount = 0;
   if (typeof p.undyingUsedDate !== 'string') p.undyingUsedDate = '';
+  if (!p.talentLevels || typeof p.talentLevels !== 'object') p.talentLevels = {};
+  for (const id of Object.keys(p.talentLevels)) p.talentLevels[id] = clamp(Math.round(Number(p.talentLevels[id]) || 1), 1, 5);
+  if (!p.fishDex || typeof p.fishDex !== 'object') p.fishDex = {};
+  if (!p.dishes || typeof p.dishes !== 'object') p.dishes = {};
+  if (!p.buffs || typeof p.buffs !== 'object') p.buffs = {};
+  p.eggs = clamp(Math.round(Number(p.eggs) || 0), 0, 99999);
+  if (!p.home || typeof p.home !== 'object') p.home = base.home;
+  for (const k of Object.keys(HOME_DEFS)) p.home[k] = clamp(Math.round(Number(p.home[k]) || 0), 0, 20);
+  p.home.crops = toArray(p.home.crops).filter((c) => c && typeof c.readyAt === 'number');
+  p.home.chickens = clamp(Math.round(Number(p.home.chickens) || 0), 0, 60);
+  if (typeof p.home.lastEggDate !== 'string') p.home.lastEggDate = '';
+  if (!p.base || typeof p.base !== 'object') p.base = base.base;
+  if (!p.base.facilities || typeof p.base.facilities !== 'object') p.base.facilities = { dock: 0, farm: 0, tower: 0 };
+  for (const k of Object.keys(BASE_DEFS)) p.base.facilities[k] = clamp(Math.round(Number(p.base.facilities[k]) || 0), 0, 20);
+  p.base.level = clamp(Math.round(Number(p.base.level) || 0), 0, 20);
+  if (typeof p.base.lastClaimDate !== 'string') p.base.lastClaimDate = '';
+  if (typeof p.guildId !== 'string') p.guildId = '';
+  if (typeof p.guildName !== 'string') p.guildName = '';
+  for (const k of ['guildExtractDate','duelDate','giftDate','rescueDate','bossClaimedDate']) if (typeof p[k] !== 'string') p[k] = '';
+  for (const k of ['guildExtractAmount','duelCount','giftCount','rescueCount','expeditionWins']) p[k] = clamp(Math.round(Number(p[k]) || 0), 0, 100000);
+  if (p.expedition && (typeof p.expedition.hp !== 'number' || p.expedition.hp <= 0)) p.expedition = null;
+  p.duelSeen = toArray(p.duelSeen).filter((id) => typeof id === 'string').slice(-100);
+  for (const k of ['duelsWon','duelsLost','rescues','giftsSent','bossDamage']) p.stats[k] = clamp(Math.round(Number(p.stats[k]) || 0), 0, 10000000);
+  for (const it of p.equipmentBag) {
+    if (!SET_DEFS[it.setId]) {
+      let h = 0; const seed = String(it.id || it.name || '');
+      for (const c of seed) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+      it.setId = SET_IDS[h % SET_IDS.length];
+    }
+  }
   return sanitizePlayer(p);
 }
 
@@ -900,6 +1047,87 @@ function effectiveToolLevel(p, slot) {
   return base + (item ? item.level : 0);
 }
 function hasTalent(p, id) { return Array.isArray(p.talents) && p.talents.includes(id); }
+function talentLevel(p, id) { return clamp(Math.round(Number((p.talentLevels || {})[id]) || 1), 1, 5); }
+function talentPower(p, id) { const lv = talentLevel(p, id); return lv >= 5 ? 2.2 : 1 + (lv - 1) * 0.25; }
+function talentDisplayName(p, t) { return talentLevel(p, t.id) >= 5 ? (TALENT_EVOLVED[t.id] || t.name) : t.name; }
+function setCounts(p) {
+  const counts = {};
+  for (const it of equippedItems(p)) if (it.setId) counts[it.setId] = (counts[it.setId] || 0) + 1;
+  return counts;
+}
+function setBonus(p, kind) {
+  const c = setCounts(p);
+  if (kind === 'damage') return (c.shark || 0) >= 4 ? 0.25 : (c.shark || 0) >= 2 ? 0.10 : 0;
+  if (kind === 'chest') return (c.lighthouse || 0) >= 4 ? 8 : (c.lighthouse || 0) >= 2 ? 3 : 0;
+  if (kind === 'coins') return (c.merchant || 0) >= 4 ? 0.35 : (c.merchant || 0) >= 2 ? 0.15 : 0;
+  if (kind === 'harvest') return (c.reef || 0) >= 4 ? 0.25 : (c.reef || 0) >= 2 ? 0.10 : 0;
+  return 0;
+}
+function buffValue(p, type) {
+  const b = (p.buffs || {})[type];
+  return b && b.until > now() ? (Number(b.value) || 0) : 0;
+}
+function activeBuffs(p) {
+  return Object.entries(p.buffs || {}).filter(([, b]) => b && b.until > now())
+    .map(([type, b]) => ({ type, value: b.value, until: b.until, name: b.name || type }));
+}
+function dateHash(dateKey) { let h = 0; for (const c of String(dateKey)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; }
+function specialDayForDate(dateKey) {
+  const days = Math.floor(Date.parse(dateKey + 'T00:00:00Z') / 86400000);
+  return SPECIAL_DAYS[((days % SPECIAL_DAYS.length) + SPECIAL_DAYS.length) % SPECIAL_DAYS.length];
+}
+function specialDay() { return specialDayForDate(todayKey()); }
+function hktTimestamp(dateKey, hour, minute) {
+  const [y, m, d] = dateKey.split('-').map(Number);
+  return Date.UTC(y, m - 1, d, hour - 8, minute || 0, 0);
+}
+function bossSchedule() {
+  const clock = worldClock();
+  const start = hktTimestamp(clock.date, 21, 0);
+  const end = hktTimestamp(clock.date, 21, 30);
+  const name = BOSS_NAMES[dateHash(clock.date) % BOSS_NAMES.length];
+  const maxHp = 6000 + (dateHash(clock.date + 'boss') % 5) * 1500;
+  if (now() < start) return { date: clock.date, name, maxHp, start, end, state: 'upcoming', target: start };
+  if (now() <= end) return { date: clock.date, name, maxHp, start, end, state: 'active', target: end };
+  const tomorrow = worldClock(now() + 86400000).date;
+  return { date: clock.date, name, maxHp, start, end, state: 'ended', target: hktTimestamp(tomorrow, 21, 0), nextDate: tomorrow, nextName: BOSS_NAMES[dateHash(tomorrow) % BOSS_NAMES.length] };
+}
+function fmtCountdown(ms) {
+  ms = Math.max(0, ms);
+  const sec = Math.floor(ms / 1000);
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), ss = sec % 60;
+  if (h >= 24) return Math.floor(h / 24) + ' 日 ' + (h % 24) + ' 小時';
+  if (h > 0) return h + ' 小時 ' + m + ' 分 ' + ss + ' 秒';
+  if (m > 0) return m + ' 分 ' + ss + ' 秒';
+  return ss + ' 秒';
+}
+function raftScore(p) {
+  const home = p.home || {};
+  const fac = Object.values(p.facilities || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+  const baseFac = p.base && p.base.owned ? Object.values(p.base.facilities || {}).reduce((a, b) => a + (Number(b) || 0), 0) : 0;
+  return p.raftLevel * 100 + fac * 20 + (home.room || 0) * 30 + (home.garden || 0) * 25 + (home.coop || 0) * 25 + (home.decor || 0) * 50 + (p.base && p.base.owned ? 200 + p.base.level * 40 + baseFac * 30 : 0);
+}
+function playerPower(p) {
+  const affixes = affixTotals(p);
+  const talentScore = (p.talents || []).reduce((sum, id) => sum + (TALENT_BY_ID[id] ? (TALENT_BY_ID[id].rarity + 1) * 8 * talentPower(p, id) : 0), 0);
+  return Math.round(p.level * 18 + p.raftLevel * 8 + effectiveAttr(p, 'str') * 6 + effectiveAttr(p, 'agi') * 4 + effectiveAttr(p, 'vit') * 4 + effectiveAttr(p, 'luk') * 3
+    + effectiveToolLevel(p, 'harpoon') * 12 + effectiveToolLevel(p, 'armor') * 8 + (affixes.damage || 0) * 3 + talentScore + setBonus(p, 'damage') * 200 + buffValue(p, 'damage') * 150);
+}
+function calcDamage(p, flat, mult) {
+  const affixes = affixTotals(p);
+  const critChance = 0.15 + (affixes.crit || 0) / 100 + effectiveAttr(p, 'agi') * 0.005 + (hasTalent(p, 'sea_god_wrath') ? 0.25 * talentPower(p, 'sea_god_wrath') : 0);
+  const crit = Math.random() < critChance;
+  const critMult = hasTalent(p, 'sea_god_wrath') ? 2.5 : 1.8;
+  const dmg = Math.round((flat + effectiveToolLevel(p, 'harpoon') * 6 + p.level * 2 + rand(0, 8) + (affixes.damage || 0) + effectiveAttr(p, 'str') * 2)
+    * (mult || 1) * (crit ? critMult : 1)
+    * (hasTalent(p, 'shark_hunter') ? 1 + 0.20 * talentPower(p, 'shark_hunter') : 1)
+    * (1 + setBonus(p, 'damage') + buffValue(p, 'damage')));
+  return { dmg: Math.max(1, dmg), crit };
+}
+function dailyCounter(p, dateKeyField, countField) {
+  if (p[dateKeyField] !== todayKey()) { p[dateKeyField] = todayKey(); p[countField] = 0; }
+  return p[countField] || 0;
+}
 function talentSlotsForLevel(level) { return level >= 10 ? 3 : level >= 5 ? 2 : 1; }
 function talentRerollCost(p) { return 100 * Math.pow(2, p.talentRerollCount || 0); }
 function effectiveAttr(p, key) {
@@ -911,9 +1139,14 @@ function isDeepNode(node) { return node && (node.id === 'ghost' || node.id === '
 function harvestMult(p) {
   let mult = 1;
   const node = NODE_BY_ID[p.nodeId] || NODES[0];
-  if (hasTalent(p, 'ocean_blessing')) mult *= 1.5;
-  if (hasTalent(p, 'deep_child') && isDeepNode(node)) mult *= 1.5;
-  if (hasTalent(p, 'storm_friend') && weatherForDate(todayKey()).id === 'storm') mult *= 2;
+  if (hasTalent(p, 'ocean_blessing')) mult *= 1 + 0.5 * talentPower(p, 'ocean_blessing');
+  if (hasTalent(p, 'deep_child') && isDeepNode(node)) mult *= 1 + 0.5 * talentPower(p, 'deep_child');
+  if (hasTalent(p, 'storm_friend') && weatherForDate(todayKey()).id === 'storm') mult *= 1 + talentPower(p, 'storm_friend');
+  mult *= 1 + setBonus(p, 'harvest') + buffValue(p, 'harvest');
+  const sp = specialDay().id;
+  if (sp === 'harvest') mult *= 1.3;
+  else if (sp === 'typhoon') mult *= 1.2;
+  else if (sp === 'whale') mult *= 1.1;
   return mult;
 }
 function applyHarvestMult(p, gains) {
@@ -978,8 +1211,11 @@ function showTalentReveal() {
   if (!overlay || !talentRevealQueue.length || !overlay.classList.contains('hidden')) return;
   const items = talentRevealQueue.splice(0, talentRevealQueue.length);
   const isReroll = items.every((it) => it.kind === 'reroll');
-  $('talentTitle').textContent = isReroll ? '天賦重抽' : '天賦覺醒';
-  $('talentIntro').textContent = isReroll
+  const isEvolve = items.every((it) => it.kind === 'evolve');
+  $('talentTitle').textContent = isEvolve ? '天賦進化' : isReroll ? '天賦重抽' : '天賦覺醒';
+  $('talentIntro').textContent = isEvolve
+    ? '天賦升滿 Lv5，進化為更強大的形態，效果 x2.2。'
+    : isReroll
     ? '舊天賦隨浪而去，新的天賦在你身上醒來。'
     : '命運的洋流將' + (items.length > 1 ? items.length + ' 種天賦' : '一種天賦') + '帶到你身上。';
   const list = $('talentRevealList');
@@ -989,9 +1225,9 @@ function showTalentReveal() {
     if (!t) continue;
     const card = el('div', 'talent-slot r' + t.rarity);
     const head = el('div');
-    head.append(el('span', 'talent-name', t.name));
-    head.append(el('span', 'talent-rarity rarity-' + t.rarity, TALENT_RARITIES[t.rarity].name + '天賦'));
-    card.append(head, el('div', 'talent-desc', t.desc));
+    head.append(el('span', 'talent-name', S && it.kind === 'evolve' ? talentDisplayName(S.player, t) : t.name));
+    head.append(el('span', 'talent-rarity rarity-' + t.rarity, TALENT_RARITIES[t.rarity].name + '天賦' + (it.kind === 'evolve' ? '・已進化' : '')));
+    card.append(head, el('div', 'talent-desc', (it.kind === 'evolve' ? '原「' + t.name + '」：' : '') + t.desc));
     list.append(card);
   }
   overlay.classList.remove('hidden');
@@ -1016,7 +1252,7 @@ function addResources(p, gains) {
   return parts.join('、');
 }
 function gainExp(p, amount) {
-  amount = Math.round(amount * (1 + (affixTotals(p).expBonus || 0) / 100) * (hasTalent(p, 'enlightened') ? 1.5 : 1));
+  amount = Math.round(amount * (1 + (affixTotals(p).expBonus || 0) / 100 + buffValue(p, 'exp') + (specialDay().id === 'fogday' ? 0.2 : 0)) * (hasTalent(p, 'enlightened') ? 1 + 0.5 * talentPower(p, 'enlightened') : 1));
   p.exp += amount;
   let need = p.level * 100;
   while (p.exp >= need) {
@@ -1077,7 +1313,7 @@ function rollEquipment(p, source) {
     name: (pool[0] ? pool[0].prefix : '') + TOOL_DEFS[slot].name,
     quality,
     level: Math.max(1, Math.round((p.level + node.danger) / 2) + rand(0, quality)),
-    affixes, source, at: now(),
+    affixes, source, at: now(), setId: pick(SET_IDS),
   };
 }
 function grantEquipment(p, source, chance) {
@@ -1090,7 +1326,7 @@ function grantEquipment(p, source, chance) {
     return item;
   }
   p.equipmentBag.push(item);
-  addLog('獲得裝備：' + item.name + '（' + QUALITIES[item.quality] + ' Lv' + item.level + '，' + item.affixes.map((a) => a.label).join('、') + '）。可在裝備背包中裝備或分解。', 'good');
+  addLog('獲得裝備：' + item.name + '（' + QUALITIES[item.quality] + ' Lv' + item.level + '｜' + SET_DEFS[item.setId].name + '，' + item.affixes.map((a) => a.label).join('、') + '）。可在裝備背包中裝備或分解。', 'good');
   if (item.quality >= 3) broadcast(p.name + ' 獲得了' + QUALITIES[item.quality] + '裝備「' + item.name + '」！');
   return item;
 }
@@ -1101,6 +1337,8 @@ function killPlayer(p, reason) {
   p.encounter = null;
   p.autoFish = false;
   broadcast(p.name + ' 在海上遇難（' + reason + '），等待救援中……');
+  broadcast('求救：' + p.name + ' 在' + (NODE_BY_ID[p.nodeId] ? NODE_BY_ID[p.nodeId].name : '海上') + '遇難（' + reason + '），請在「公會與社交」救援他！');
+  if (typeof mpCreateRescue === 'function') mpCreateRescue(reason);
   addLog(hasTalent(p, 'undying') && p.undyingUsedDate !== todayKey()
     ? '你遇難了。「不死之身」仍可發動，點擊「等待救援」將不失去任何資源（每日一次）。'
     : '你遇難了。點擊「等待救援」可以重新開始，但會失去一半資源。', 'bad');
@@ -1144,14 +1382,16 @@ function doFishing(p, automatic) {
   questProgress(p, 'fish', 1);
   const roll = Math.random();
   let gains; let text; let kind = 'fish';
+  const sp = specialDay().id;
   const chestBonus = (affixes.chestLuck || 0) + (p.facilities.lookout || 0) * 2 + petBonus(p, 'gull') + effectiveAttr(p, 'luk') * 0.3 + (weather.id === 'fog' ? -3 : 0)
-    + (hasTalent(p, 'lucky_star') ? 5 : 0) + (hasTalent(p, 'night_sailor') && worldClock().isNight ? 10 : 0);
+    + (hasTalent(p, 'lucky_star') ? 5 * talentPower(p, 'lucky_star') : 0) + (hasTalent(p, 'night_sailor') && worldClock().isNight ? 10 * talentPower(p, 'night_sailor') : 0)
+    + setBonus(p, 'chest') + buffValue(p, 'luck') + (sp === 'whale' ? 5 : sp === 'fogday' ? -3 : 0);
   if (roll < 0.08 + lamp * 0.01 + chestBonus / 100) {
     gains = { chest: 1 };
     kind = 'chest';
     text = '你打撈到一個漂流寶箱。';
   } else if (roll < 0.45) {
-    const fish = Math.max(1, Math.round(rand(1, 3) * node.loot * (weather.id === 'current' ? 1.5 : 1) * (weather.id === 'storm' ? 1.2 : 1)) + Math.floor(rod / 2) + (affixes.fisher || 0) + petBonus(p, 'cat') + (hasTalent(p, 'fisher_hand') ? 1 : 0));
+    const fish = Math.max(1, Math.round(rand(1, 3) * node.loot * (weather.id === 'current' ? 1.5 : 1) * (weather.id === 'storm' ? 1.2 : 1) * (sp === 'redtide' ? 1.4 : 1)) + Math.floor(rod / 2) + (affixes.fisher || 0) + petBonus(p, 'cat') + (hasTalent(p, 'fisher_hand') ? Math.round(talentPower(p, 'fisher_hand')) : 0));
     gains = { food: fish };
     text = '釣到魚，食物 +' + fish;
   } else if (roll < 0.75) {
@@ -1174,12 +1414,27 @@ function doFishing(p, automatic) {
   else if (kind === 'water') text = '打撈到密封淡水 +' + gains.water;
   else if (kind === 'coins') text = '打撈到貝殼幣 +' + gains.coins;
   addResources(p, gains);
+  if (kind === 'fish') {
+    const luckBoost = effectiveAttr(p, 'luk') * 0.4 + node.danger + buffValue(p, 'luck') * 0.5;
+    const rollR = Math.random() * 100;
+    const rarity = rollR < 1.2 + luckBoost * 0.25 ? 3 : rollR < 9 + luckBoost ? 2 : rollR < 38 + luckBoost * 1.5 ? 1 : 0;
+    const pool = FISH_SPECIES.filter((f) => f.rarity === rarity);
+    const species = pick(pool);
+    if (!p.fishDex) p.fishDex = {};
+    const isNew = !p.fishDex[species.id];
+    p.fishDex[species.id] = (p.fishDex[species.id] || 0) + 1;
+    text += '｜釣到' + FISH_RARITY_NAMES[rarity] + '魚「' + species.name + '」' + (isNew ? '（圖鑑新收錄 ' + Object.keys(p.fishDex).length + '/24）' : '');
+    if (rarity >= 2) { const bonusCoins = rarity === 3 ? rand(80, 160) : rand(20, 50); p.resources.coins += bonusCoins; text += '，貝殼幣 +' + bonusCoins; }
+    if (rarity === 3) broadcast(p.name + ' 釣到傳說魚「' + species.name + '」！全服圍觀！');
+    else if (isNew && rarity === 2) broadcast(p.name + ' 圖鑑新收錄史詩魚「' + species.name + '」。');
+  }
   gainExp(p, automatic ? 4 : 7);
   addLog(text, 'good');
   if (!automatic) toast(text);
   checkAchievements(p);
-  const encounterChance = (0.10 + node.danger * 0.02 + (weather.id === 'storm' ? 0.08 : 0) + (worldClock().isNight ? 0.04 : 0))
-    * (hasTalent(p, 'deep_child') && isDeepNode(node) ? 0.5 : 1);
+  const encounterChance = (0.10 + node.danger * 0.02 + (weather.id === 'storm' ? 0.08 : 0) + (worldClock().isNight ? 0.04 : 0)
+    + (sp === 'typhoon' ? 0.10 : sp === 'redtide' ? 0.05 : 0))
+    * (hasTalent(p, 'deep_child') && isDeepNode(node) ? 0.5 : 1) * (sp === 'calm' ? 0.5 : 1);
   if (!p.encounter && Math.random() < encounterChance) spawnMonster(p, false);
   if (!p.pendingEvent && Math.random() < 0.07) triggerEvent(p);
   return { text, gains, kind };
@@ -1187,7 +1442,7 @@ function doFishing(p, automatic) {
 function monsterDefeated(p, m, via) {
   p.encounter = null;
   p.stats.monsters += 1;
-  const gains = applyHarvestMult(p, { coins: m.reward, food: rand(2, 5) });
+  const gains = applyHarvestMult(p, { coins: Math.round(m.reward * (1 + setBonus(p, 'coins'))), food: rand(2, 5) });
   const gainedText = addResources(p, gains);
   addLog('擊退' + m.name + '！獲得：' + gainedText, 'good');
   broadcast(p.name + (via ? ' 以' + via : '') + '擊退了' + m.name + '！');
@@ -1224,6 +1479,7 @@ const Actions = {
     p.raftHp = Math.max(30, Math.floor(p.raftMaxHp / 2));
     p.nodeId = 'shallows';
     broadcast(p.name + ' 被救援船救起，重新開始漂流。' + (undying ? '「不死之身」發動，資源毫髮無損！' : ''));
+    if (typeof mpClearRescue === 'function') mpClearRescue();
     addLog(undying ? '「不死之身」發動，你獲救了，資源毫髮無損，回到淺海漂流區。（今日已使用）' : '你獲救了，失去一半資源，回到淺海漂流區。', undying ? 'event' : 'info');
   },
   toggleAuto(p) {
@@ -1246,14 +1502,14 @@ const Actions = {
     p.stats.explores = (p.stats.explores || 0) + 1;
     addLog('你探索' + node.name + '……', 'info');
     setStageAnim('explore', 1400);
-    if (Math.random() < 0.75 * (hasTalent(p, 'deep_child') && isDeepNode(node) ? 0.5 : 1)) spawnMonster(p, true);
+    if (Math.random() < 0.75 * (hasTalent(p, 'deep_child') && isDeepNode(node) ? 0.5 : 1) * (specialDay().id === 'calm' ? 0.6 : specialDay().id === 'typhoon' ? 1.15 : 1)) spawnMonster(p, true);
     else {
       const g = applyHarvestMult(p, { wood: Math.round(rand(2, 6) * node.loot), coins: rand(2, 8) });
       const gainedText = addResources(p, g);
       addLog('探索收穫：' + gainedText, 'good');
       const dropped = grantEquipment(p, 'explore', 0.20);
       showStageLoot('探索收穫：' + gainedText + (dropped ? '｜裝備：' + dropped.name + '（' + QUALITIES[dropped.quality] + '）' : ''), !!(dropped && dropped.quality >= 2));
-      maybeFragment(p, 0.10);
+      maybeFragment(p, specialDay().id === 'whale' ? 0.22 : 0.10);
       maybePet(p, false);
     }
     if (!p.pendingEvent && Math.random() < 0.25) triggerEvent(p);
@@ -1271,7 +1527,7 @@ const Actions = {
     if (lucky < 0.15) gains = { coins: rand(40, 90), wood: rand(5, 12) };
     else if (lucky < 0.5) gains = { wood: rand(6, 14), food: rand(2, 5) };
     else gains = { water: rand(3, 7), food: rand(2, 6), coins: rand(5, 20) };
-    if (hasTalent(p, 'merchant_nose') && gains.coins) gains.coins = Math.ceil(gains.coins * 1.5);
+    if (gains.coins) gains.coins = Math.ceil(gains.coins * (hasTalent(p, 'merchant_nose') ? 1 + 0.5 * talentPower(p, 'merchant_nose') : 1) * (1 + setBonus(p, 'coins')));
     if (hasTalent(p, 'ocean_blessing')) {
       for (const res of Object.keys(gains)) gains[res] = Math.max(gains[res], Math.round(gains[res] * 1.5));
     }
@@ -1364,12 +1620,7 @@ const Actions = {
     if (!cooldownOk('fight', 700)) throw new Error('攻擊冷卻中');
     const m = p.encounter;
     if (!m) throw new Error('目前沒有海怪');
-    const harpoon = effectiveToolLevel(p, 'harpoon');
-    const affixes = affixTotals(p);
-    const crit = Math.random() < 0.15 + (affixes.crit || 0) / 100 + effectiveAttr(p, 'agi') * 0.005 + (hasTalent(p, 'sea_god_wrath') ? 0.25 : 0);
-    const critMult = hasTalent(p, 'sea_god_wrath') ? 2.5 : 1.8;
-    const dmg = Math.round((10 + harpoon * 6 + p.level * 2 + rand(0, 8) + (affixes.damage || 0) + effectiveAttr(p, 'str') * 2)
-      * (crit ? critMult : 1) * (hasTalent(p, 'shark_hunter') ? 1.2 : 1));
+    const { dmg, crit } = calcDamage(p, 10, 1);
     m.hp -= dmg;
     addLog('你攻擊' + m.name + '，造成 ' + dmg + ' 傷害' + (crit ? '（暴擊！）' : '') + '，海怪剩 ' + Math.max(0, m.hp) + '/' + m.maxHp, 'combat');
     if (m.hp <= 0) monsterDefeated(p, m, '');
@@ -1474,9 +1725,7 @@ const Actions = {
     p.skillReadyAt[skillId] = now() + skill.cooldownMs;
     if (skillId === 'powerStrike') {
       const m = p.encounter;
-      const crit = Math.random() < 0.15 + (affixTotals(p).crit || 0) / 100 + effectiveAttr(p, 'agi') * 0.005 + (hasTalent(p, 'sea_god_wrath') ? 0.25 : 0);
-      const dmg = Math.round((30 + effectiveToolLevel(p, 'harpoon') * 8 + effectiveAttr(p, 'str') * 4 + (affixTotals(p).damage || 0) + rand(0, 15))
-        * (crit ? (hasTalent(p, 'sea_god_wrath') ? 2.5 : 1.8) : 1) * (hasTalent(p, 'shark_hunter') ? 1.2 : 1));
+      const { dmg, crit } = calcDamage(p, 34, 1.35);
       m.hp -= dmg;
       addLog('使用重擊，對' + m.name + '造成 ' + dmg + ' 傷害' + (crit ? '（暴擊！）' : '') + '，海怪剩 ' + Math.max(0, m.hp) + '/' + m.maxHp + '。', 'combat');
       if (m.hp <= 0) monsterDefeated(p, m, '重擊');
@@ -1547,9 +1796,234 @@ const Actions = {
     p.resources.coins -= cost;
     p.talentRerollCount = (p.talentRerollCount || 0) + 1;
     p.talents[index] = talent.id;
+    if (p.talentLevels) { if (oldTalent) delete p.talentLevels[oldTalent.id]; delete p.talentLevels[talent.id]; }
     addLog('你付出貝殼幣 ' + cost + ' 重抽天賦，放下了「' + (oldTalent ? oldTalent.name : '') + '」。下一次重抽需要貝殼幣 ' + talentRerollCost(p) + '。', 'info');
     announceTalent(p, talent, 'reroll');
     showStageLoot('天賦重抽：' + TALENT_RARITIES[talent.rarity].name + '「' + talent.name + '」', talent.rarity >= 2);
+  },
+
+  upgradeTalent(p, index) {
+    requireAlive(p);
+    const id = (p.talents || [])[index];
+    const talent = TALENT_BY_ID[id];
+    if (!talent) throw new Error('此天賦格尚未覺醒');
+    const lv = talentLevel(p, id);
+    if (lv >= 5) throw new Error('天賦已進化至最高形態');
+    const costCoins = discountedCost(p, 80 * lv * lv);
+    const costWood = discountedCost(p, 10 * lv);
+    if (p.resources.coins < costCoins || p.resources.wood < costWood) throw new Error('升級天賦需要貝殼幣 ' + costCoins + '、木材 ' + costWood);
+    p.resources.coins -= costCoins;
+    p.resources.wood -= costWood;
+    if (!p.talentLevels) p.talentLevels = {};
+    p.talentLevels[id] = lv + 1;
+    if (lv + 1 >= 5) {
+      const evolvedName = TALENT_EVOLVED[id] || talent.name;
+      addLog('天賦進化！「' + talent.name + '」進化為「' + evolvedName + '」，效果大幅增強（x2.2）。', 'event');
+      showStageLoot('天賦進化：' + evolvedName + '！', true, 4200);
+      talentRevealQueue.push({ talentId: id, kind: 'evolve' });
+      if (talent.rarity >= 2) broadcast(p.name + ' 的' + TALENT_RARITIES[talent.rarity].name + '天賦「' + talent.name + '」進化為「' + evolvedName + '」！');
+    } else {
+      addLog('天賦「' + talent.name + '」升至 Lv' + (lv + 1) + '/5，效果增強。升滿 Lv5 將進化。', 'good');
+    }
+    gainExp(p, 10);
+  },
+  cook(p, recipeId) {
+    requireAlive(p);
+    const recipe = RECIPES.find((r) => r.id === recipeId);
+    if (!recipe) throw new Error('食譜無效');
+    for (const [res, amt] of Object.entries(recipe.cost)) {
+      const have = res === 'eggs' ? (p.eggs || 0) : (p.resources[res] || 0);
+      if (have < amt) throw new Error('材料不足：需要' + (res === 'eggs' ? '雞蛋' : RES_LABEL[res]) + ' ' + amt + '，你只有 ' + have);
+    }
+    for (const [res, amt] of Object.entries(recipe.cost)) {
+      if (res === 'eggs') p.eggs -= amt; else p.resources[res] -= amt;
+    }
+    if (!p.dishes) p.dishes = {};
+    p.dishes[recipe.id] = (p.dishes[recipe.id] || 0) + 1;
+    addLog('烹飪完成：「' + recipe.name + '」x1（' + recipe.desc + '）。在生活面板進食啟動 buff。', 'good');
+    gainExp(p, 6);
+  },
+  eatDish(p, recipeId) {
+    requireAlive(p);
+    const recipe = RECIPES.find((r) => r.id === recipeId);
+    if (!recipe || !((p.dishes || {})[recipe.id] > 0)) throw new Error('你沒有這道菜，請先烹飪');
+    p.dishes[recipe.id] -= 1;
+    if (!p.buffs) p.buffs = {};
+    const until = now() + recipe.minutes * 60000;
+    const cur = p.buffs[recipe.buff];
+    p.buffs[recipe.buff] = { value: Math.max(recipe.value, cur && cur.until > now() ? cur.value : 0), until: Math.max(until, cur && cur.until > now() ? cur.until : 0), name: recipe.name };
+    p.hunger = clamp(p.hunger + 20, 0, 100);
+    addLog('進食「' + recipe.name + '」，buff 生效至 ' + fmtTime(p.buffs[recipe.buff].until) + '（UTC+8）：' + recipe.desc + '。', 'good');
+    showStageLoot(recipe.name + '：' + recipe.desc, false);
+  },
+  upgradeHome(p, hid) {
+    requireAlive(p);
+    const def = HOME_DEFS[hid];
+    if (!def) throw new Error('裝修項目無效');
+    const level = p.home[hid] || 0;
+    if (level >= 10) throw new Error(def.name + '已達最高 Lv10');
+    const costWood = discountedCost(p, 20 + level * 18);
+    const costCoins = discountedCost(p, 25 + level * 30);
+    if (p.resources.wood < costWood || p.resources.coins < costCoins) throw new Error((level === 0 ? '建造' : '升級') + def.name + '需要木材 ' + costWood + '、貝殼幣 ' + costCoins);
+    p.resources.wood -= costWood;
+    p.resources.coins -= costCoins;
+    p.home[hid] = level + 1;
+    if (hid === 'room') { p.maxHp += 10; p.hp = clamp(p.hp + 10, 0, p.maxHp); }
+    addLog(def.name + ' 已' + (level === 0 ? '建造' : '升級') + '至 Lv' + (level + 1) + '（' + def.desc + '）。木筏評分 ' + raftScore(p) + '。', 'good');
+    broadcast(p.name + ' 將木筏' + def.name + '升至 Lv' + (level + 1) + '，木筏評分 ' + raftScore(p) + '！');
+    gainExp(p, 15);
+  },
+  plantCrop(p) {
+    requireAlive(p);
+    const garden = p.home.garden || 0;
+    if (garden < 1) throw new Error('請先建造菜園');
+    if ((p.home.crops || []).length >= garden * 2) throw new Error('菜園種植位已滿（' + garden * 2 + ' 位），升級菜園擴充');
+    if (p.resources.water < 2) throw new Error('種植需要淡水 2');
+    p.resources.water -= 2;
+    const growMs = Math.max(30, 120 - garden * 10) * 60000;
+    p.home.crops.push({ id: uid(), plantedAt: now(), readyAt: now() + growMs });
+    addLog('種下蔬菜，約 ' + Math.round(growMs / 60000) + ' 分鐘後（' + fmtTime(now() + growMs) + ' UTC+8）可收成。', 'info');
+  },
+  harvestCrop(p, cropId) {
+    requireAlive(p);
+    const idx = (p.home.crops || []).findIndex((c) => c.id === cropId);
+    if (idx < 0) throw new Error('找不到這株作物');
+    const crop = p.home.crops[idx];
+    if (now() < crop.readyAt) throw new Error('作物未成熟，還需 ' + fmtCountdown(crop.readyAt - now()));
+    p.home.crops.splice(idx, 1);
+    const gains = applyHarvestMult(p, { food: 6 + (p.home.garden || 0) * 2, water: 1 });
+    addLog('菜園收成：' + addResources(p, gains) + '。', 'good');
+    gainExp(p, 8);
+  },
+  buyChicken(p) {
+    requireAlive(p);
+    const coop = p.home.coop || 0;
+    if (coop < 1) throw new Error('請先建造雞舍');
+    if ((p.home.chickens || 0) >= coop * 3) throw new Error('雞舍已滿（上限 ' + coop * 3 + ' 隻），升級雞舍擴充');
+    const cost = 50 + (p.home.chickens || 0) * 20;
+    if (p.resources.coins < cost) throw new Error('買雞需要貝殼幣 ' + cost);
+    p.resources.coins -= cost;
+    p.home.chickens = (p.home.chickens || 0) + 1;
+    addLog('買入一隻雞（共 ' + p.home.chickens + ' 隻），每日可收雞蛋，用於烹飪。', 'good');
+  },
+  collectEggs(p) {
+    requireAlive(p);
+    if (!(p.home.chickens > 0)) throw new Error('你還沒有雞，請先建雞舍買雞');
+    if (p.home.lastEggDate === todayKey()) throw new Error('今日雞蛋已收，明日（現實午夜後）再來');
+    p.home.lastEggDate = todayKey();
+    const got = p.home.chickens + (p.home.coop || 0);
+    p.eggs = (p.eggs || 0) + got;
+    addLog('收雞蛋 +' + got + '（共有雞蛋 ' + p.eggs + '）。', 'good');
+  },
+  claimBase(p) {
+    requireAlive(p);
+    if (p.base.owned) throw new Error('你已經擁有島嶼基地');
+    if (p.raftLevel < 4 || p.level < 6) throw new Error('登島建基地需要木筏 Lv4、角色 Lv6');
+    if (p.resources.wood < 50 || p.resources.coins < 200) throw new Error('佔領無人島需要木材 50、貝殼幣 200');
+    p.resources.wood -= 50;
+    p.resources.coins -= 200;
+    p.base.owned = true;
+    p.base.level = 1;
+    addLog('你登上無人島，建立了自己的基地！每日可領取產出，升級設施提升產量。', 'event');
+    broadcast(p.name + ' 登島建立基地，成為島主！');
+    gainExp(p, 50);
+  },
+  upgradeBase(p) {
+    requireAlive(p);
+    if (!p.base.owned) throw new Error('尚未建立基地');
+    const costWood = discountedCost(p, 40 + p.base.level * 30);
+    const costCoins = discountedCost(p, 60 + p.base.level * 50);
+    if (p.resources.wood < costWood || p.resources.coins < costCoins) throw new Error('升級基地需要木材 ' + costWood + '、貝殼幣 ' + costCoins);
+    p.resources.wood -= costWood;
+    p.resources.coins -= costCoins;
+    p.base.level += 1;
+    addLog('基地升至 Lv' + p.base.level + '，每日產出提升。木筏評分 ' + raftScore(p) + '。', 'good');
+    gainExp(p, 25);
+  },
+  upgradeBaseFacility(p, fid) {
+    requireAlive(p);
+    if (!p.base.owned) throw new Error('尚未建立基地');
+    const def = BASE_DEFS[fid];
+    if (!def) throw new Error('基地設施無效');
+    const level = p.base.facilities[fid] || 0;
+    const costWood = discountedCost(p, 25 + level * 20);
+    const costCoins = discountedCost(p, 30 + level * 35);
+    if (p.resources.wood < costWood || p.resources.coins < costCoins) throw new Error((level === 0 ? '建造' : '升級') + def.name + '需要木材 ' + costWood + '、貝殼幣 ' + costCoins);
+    p.resources.wood -= costWood;
+    p.resources.coins -= costCoins;
+    p.base.facilities[fid] = level + 1;
+    addLog(def.name + ' 已' + (level === 0 ? '建造' : '升級') + '至 Lv' + (level + 1) + '（' + def.desc + '）。', 'good');
+    gainExp(p, 15);
+  },
+  claimBaseDaily(p) {
+    requireAlive(p);
+    if (!p.base.owned) throw new Error('尚未建立基地');
+    if (p.base.lastClaimDate === todayKey()) throw new Error('今日基地產出已領，明日（現實午夜後）再來');
+    p.base.lastClaimDate = todayKey();
+    const f = p.base.facilities;
+    const gains = {
+      wood: 6 + p.base.level * 3 + (f.dock || 0) * 4,
+      food: 4 + p.base.level * 2 + (f.farm || 0) * 3,
+      water: 3 + p.base.level,
+      coins: 20 + p.base.level * 10 + (f.tower || 0) * 15,
+    };
+    let text = '基地每日產出：' + addResources(p, gains);
+    if ((f.tower || 0) > 0 && Math.random() < 0.15 + (f.tower || 0) * 0.05) { p.resources.chest += 1; text += '、寶箱 +1（瞭望塔發現）'; }
+    addLog(text + '。', 'good');
+    toast(text);
+    gainExp(p, 10);
+  },
+  startExpedition(p) {
+    requireAlive(p);
+    if (p.fragments < 10) throw new Error('終局遠征需要集齊 10 片燈塔碎片（目前 ' + p.fragments + '/10）');
+    if (p.expedition) throw new Error('遠征進行中，請先擊敗守衛者或撤退');
+    if (p.encounter) throw new Error('有海怪圍繞木筏，請先處理它');
+    if (p.energy < 20) throw new Error('遠征需要精力 20，進食或等待回復');
+    p.energy -= 20;
+    const guildMates = (typeof mpGuildMateCount === 'function') ? mpGuildMateCount() : 0;
+    const hp = 900 + (p.expeditionWins || 0) * 250;
+    p.expedition = { name: '燈塔守衛者', hp, maxHp: hp, atk: 22 + (p.expeditionWins || 0) * 4, guildMates, startedAt: now() };
+    addLog('終局遠征出發！你依碎片航線駛向歸航燈塔，燈塔守衛者現身（血量 ' + hp + '）' + (guildMates ? '，' + guildMates + ' 位公會成員在線助陣，傷害 +' + guildMates * 10 + '%' : '（單人遠征；公會成員在線可助陣加傷）') + '。', 'event');
+    broadcast(p.name + ' 集齊碎片，啟程終局遠征挑戰燈塔守衛者！');
+    setStageAnim('sailing', 1500);
+  },
+  attackExpedition(p) {
+    requireAlive(p);
+    if (!cooldownOk('expedition', 700)) throw new Error('攻擊冷卻中');
+    const ex = p.expedition;
+    if (!ex) throw new Error('尚未出發遠征');
+    const { dmg, crit } = calcDamage(p, 26, 1.25);
+    const total = Math.round(dmg * (1 + (ex.guildMates || 0) * 0.10));
+    ex.hp -= total;
+    addLog('遠征攻擊燈塔守衛者，造成 ' + total + ' 傷害' + (crit ? '（暴擊！）' : '') + '，守衛者剩 ' + Math.max(0, ex.hp) + '/' + ex.maxHp, 'combat');
+    if (ex.hp <= 0) {
+      p.expedition = null;
+      p.expeditionWins = (p.expeditionWins || 0) + 1;
+      const gains = { coins: 400 + p.expeditionWins * 100, chest: 2 };
+      const gained = addResources(p, gains);
+      p.title = '歸航遠征者';
+      const dropped = grantEquipment(p, 'expedition', 0.8);
+      addLog('遠征勝利！燈塔守衛者倒下，歸航燈塔的光芒照亮海面。獲得：' + gained + (dropped ? '、裝備「' + dropped.name + '」' : '') + '，專屬稱號「歸航遠征者」。可再次挑戰刷獎勵（守衛者會更強）。', 'event');
+      broadcast(p.name + ' 遠征勝利，擊敗燈塔守衛者，獲得專屬稱號「歸航遠征者」！（第 ' + p.expeditionWins + ' 次）');
+      showStageLoot('遠征勝利！' + gained, true, 4200);
+      gainExp(p, 120);
+      checkAchievements(p);
+    } else {
+      const raftDmg = damageRaft(p, ex.atk, '燈塔守衛者反擊');
+      if (p.alive) {
+        const hpDmg = Math.max(0, Math.round(ex.atk / 2) - effectiveToolLevel(p, 'armor') - (affixTotals(p).armorFlat || 0) - petBonus(p, 'turtle') - (hasTalent(p, 'tough') ? 3 * talentPower(p, 'tough') : 0));
+        p.hp = clamp(p.hp - hpDmg, 0, p.maxHp);
+        addLog('燈塔守衛者反擊，木筏 -' + raftDmg + '，你受傷 -' + hpDmg, 'bad');
+        if (p.hp <= 0) { p.expedition = null; killPlayer(p, '遠征中被燈塔守衛者擊倒'); }
+      }
+    }
+  },
+  fleeExpedition(p) {
+    requireAlive(p);
+    if (!p.expedition) throw new Error('尚未出發遠征');
+    p.expedition = null;
+    addLog('你撤離歸航燈塔，遠征暫告一段落。集齊碎片仍在，可隨時再戰。', 'info');
+    setStageAnim('sailing', 1100);
   },
   setTitle(p, title) {
     p.title = title;
@@ -1587,7 +2061,8 @@ function renderTopBar() {
   } else {
     $('worldBar').textContent = clock.date + ' ' + clock.time + ':' + clock.seconds + '（UTC+8）' + clock.phase;
   }
-  $('weatherBar').textContent = '今日天氣：' + weather.name + '——' + weather.desc;
+  const sp = specialDayForDate(clock.date);
+  $('weatherBar').textContent = '今日天氣：' + weather.name + '｜' + sp.name + '——' + sp.desc;
 }
 function renderChat() {
   if (!S) return;
@@ -1625,7 +2100,7 @@ function render() {
   const bestTalent = highestTalent(p);
   if (bestTalent) nameRow.append(el('span', 'talent-tag rarity-' + bestTalent.rarity, TALENT_RARITIES[bestTalent.rarity].name + '・' + bestTalent.name));
   mePanel.append(nameRow);
-  mePanel.append(el('div', 'me-sub', (p.title ? '「' + p.title + '」' : '') + 'Lv' + p.level + ' 求生者｜木筏 Lv' + p.raftLevel + '｜' + (NODE_BY_ID[p.nodeId] ? NODE_BY_ID[p.nodeId].name : '') + (p.alive ? '' : '｜遇難中') + (p.deaths ? '｜遇難 ' + p.deaths + ' 次' : '')));
+  mePanel.append(el('div', 'me-sub', (p.title ? '「' + p.title + '」' : '') + 'Lv' + p.level + ' 求生者｜木筏 Lv' + p.raftLevel + '（評分 ' + raftScore(p) + '）｜戰力 ' + playerPower(p) + '｜' + (NODE_BY_ID[p.nodeId] ? NODE_BY_ID[p.nodeId].name : '') + (p.guildName ? '｜公會「' + p.guildName + '」' : '') + (p.alive ? '' : '｜遇難中') + (p.deaths ? '｜遇難 ' + p.deaths + ' 次' : '')));
   mePanel.append(
     barRow('生命', p.hp, p.maxHp, 'hp'),
     barRow('口渴', p.thirst, 100, 'thirst'),
@@ -1643,6 +2118,12 @@ function render() {
   const fragBox = el('div', 'res');
   fragBox.append(el('b', '', p.fragments + '/10'), el('span', '', '燈塔碎片'));
   resources.append(fragBox);
+  const eggBox = el('div', 'res');
+  eggBox.append(el('b', '', String(p.eggs || 0)), el('span', '', '雞蛋'));
+  resources.append(eggBox);
+  const dexBox = el('div', 'res');
+  dexBox.append(el('b', '', Object.keys(p.fishDex || {}).length + '/24'), el('span', '', '魚圖鑑'));
+  resources.append(dexBox);
   mePanel.append(resources);
   const meActions = el('div', 'me-actions');
   const drinkBtn = el('button', '', '喝水');
@@ -1668,9 +2149,16 @@ function render() {
     if (talent) {
       const card = el('div', 'talent-slot r' + talent.rarity);
       const head = el('div');
-      head.append(el('span', 'talent-name', talent.name));
-      head.append(el('span', 'talent-rarity rarity-' + talent.rarity, TALENT_RARITIES[talent.rarity].name));
-      card.append(head, el('div', 'talent-desc', talent.desc));
+      const tLv = talentLevel(p, talent.id);
+      head.append(el('span', 'talent-name', talentDisplayName(p, talent)));
+      head.append(el('span', 'talent-rarity rarity-' + talent.rarity, TALENT_RARITIES[talent.rarity].name + ' Lv' + tLv + '/5' + (tLv >= 5 ? ' 已進化' : '')));
+      card.append(head, el('div', 'talent-desc', (tLv >= 5 ? '原「' + talent.name + '」進化形態，效果 x2.2。' : tLv > 1 ? '效果 x' + talentPower(p, talent.id).toFixed(2) + '，升滿 Lv5 進化為「' + (TALENT_EVOLVED[talent.id] || talent.name) + '」。' : '升滿 Lv5 進化為「' + (TALENT_EVOLVED[talent.id] || talent.name) + '」。') + talent.desc));
+      if (tLv < 5) {
+        const upBtn = el('button', '', '升級天賦（貝殼幣 ' + discountedCost(p, 80 * tLv * tLv) + '＋木材 ' + discountedCost(p, 10 * tLv) + '）');
+        upBtn.disabled = !p.alive;
+        upBtn.onclick = () => act((pl) => Actions.upgradeTalent(pl, i));
+        card.append(upBtn);
+      }
       const cost = talentRerollCost(p);
       const armed = armedReroll === i;
       const btn = el('button', armed ? 'danger' : '', armed ? '確定重抽？再按一次（貝殼幣 ' + cost + '）' : '重抽（貝殼幣 ' + cost + '）');
@@ -1716,12 +2204,14 @@ function render() {
   const bag = $('equipmentBag');
   bag.replaceChildren();
   bag.append(el('p', 'hint', '背包 ' + p.equipmentBag.length + '/' + BAG_CAP + '。開寶箱、擊退海怪、探索海域有機會掉落裝備。'));
+  const counts = setCounts(p);
+  bag.append(el('p', 'hint', '套裝：' + SET_IDS.map((id) => SET_DEFS[id].name + ' ' + (counts[id] || 0) + '/4' + ((counts[id] || 0) >= 4 ? '（4件生效）' : (counts[id] || 0) >= 2 ? '（2件生效）' : '')).join('｜') + '。2件／4件效果見生活面板「套裝」分頁。'));
   if (!p.equipmentBag.length) bag.append(el('p', '', '暫時沒有掉落裝備。'));
   for (const item of [...p.equipmentBag].sort((a, b) => b.quality - a.quality || b.level - a.level)) {
     const isEquipped = p.equipped[item.slot] === item.id;
     const card = el('div', 'tool q' + item.quality);
     card.append(el('div', 't-name', item.name + (isEquipped ? '（已裝備）' : '')));
-    card.append(el('div', 't-meta', TOOL_DEFS[item.slot].name + '｜' + QUALITIES[item.quality] + ' Lv' + item.level));
+    card.append(el('div', 't-meta', TOOL_DEFS[item.slot].name + '｜' + QUALITIES[item.quality] + ' Lv' + item.level + '｜' + (SET_DEFS[item.setId] ? SET_DEFS[item.setId].name : '')));
     card.append(el('div', 't-meta', item.affixes.map((a) => a.label).join('、') || '無詞綴'));
     const equipBtn = el('button', isEquipped ? '' : 'primary', isEquipped ? '卸下' : '裝備');
     equipBtn.onclick = () => act((pl) => isEquipped ? Actions.unequipItem(pl, item.slot) : Actions.equipItem(pl, item.id));
@@ -1875,7 +2365,7 @@ function render() {
     sailBtn.onclick = () => act((pl) => Actions.sailToLighthouse(pl));
     journal.append(sailBtn);
   }
-  journal.append(el('p', 'hint', '求生紀錄：釣魚／打撈 ' + p.stats.fish + ' 次｜擊退海怪 ' + p.stats.monsters + ' 隻｜開啟寶箱 ' + p.stats.chests + ' 個｜探索 ' + (p.stats.explores || 0) + ' 次'));
+  journal.append(el('p', 'hint', '求生紀錄：釣魚／打撈 ' + p.stats.fish + ' 次｜圖鑑 ' + Object.keys(p.fishDex || {}).length + '/24 種｜擊退海怪 ' + p.stats.monsters + ' 隻｜開啟寶箱 ' + p.stats.chests + ' 個｜探索 ' + (p.stats.explores || 0) + ' 次｜決鬥勝 ' + (p.stats.duelsWon || 0) + ' 場｜救援 ' + (p.stats.rescues || 0) + ' 次｜世界Boss累計傷害 ' + (p.stats.bossDamage || 0) + '｜遠征勝利 ' + (p.expeditionWins || 0) + ' 次｜木筏評分 ' + raftScore(p)));
   if (p.pet) {
     const type = PET_TYPES.find((t) => t.id === p.pet.type);
     const row = el('div', 'row');
@@ -1936,9 +2426,242 @@ function render() {
 
   renderChat();
   renderLog();
+  renderWorld();
+  renderLife();
+  if (typeof renderSocial === 'function') renderSocial();
   if (typeof renderTrades === 'function') renderTrades();
   updateStage();
   showTalentReveal();
+}
+
+
+let lifeTab = 'cook';
+function costText(cost) {
+  return Object.entries(cost || {}).map(([res, amt]) => (res === 'eggs' ? '雞蛋' : RES_LABEL[res]) + ' ' + amt).join('＋');
+}
+function renderWorld() {
+  const box = $('worldPanel');
+  if (!box || !S) return;
+  const p = S.player;
+  box.replaceChildren();
+  const clock = worldClock();
+  const sp = specialDay();
+  const midnight = hktTimestamp(clock.date, 24, 0);
+  const spBox = el('div', 'mini-card');
+  spBox.append(el('b', '', '今日特殊日子：' + sp.name + '（' + clock.date + '）'));
+  const spLine = el('div', 'row-meta', sp.desc + ' 每日任務、雞蛋、基地產出於現實午夜（UTC+8）重置，還有 ');
+  spLine.append(el('span', 'countdown', fmtCountdown(midnight - now())));
+  spBox.append(spLine);
+  box.append(spBox);
+
+  const sched = bossSchedule();
+  const bossBox = el('div', 'boss-box');
+  const boss = (typeof MP !== 'undefined' && MP.bossDate === sched.date) ? MP.boss : null;
+  bossBox.append(el('div', 'boss-name', '世界Boss：' + sched.name));
+  if (sched.state === 'upcoming') {
+    const line = el('p', '', '每日 21:00–21:30（UTC+8）現身，全服合力討伐。距離出現還有 ');
+    line.append(el('span', 'countdown', fmtCountdown(sched.target - now())));
+    bossBox.append(line);
+  } else if (sched.state === 'active') {
+    const line = el('p', '', 'Boss 正在海上肆虐！剩餘時間 ');
+    line.append(el('span', 'countdown', fmtCountdown(sched.target - now())));
+    line.append(document.createTextNode('，全服玩家一齊打，尾刀有特別獎勵，參與獎按傷害派發。'));
+    bossBox.append(line);
+  } else {
+    const line = el('p', '', '今日討伐已結束。明日 21:00 將出現「' + (sched.nextName || '') + '」，距離出現還有 ');
+    line.append(el('span', 'countdown', fmtCountdown(sched.target - now())));
+    bossBox.append(line);
+  }
+  const bossHp = boss && typeof boss.hp === 'number' ? Math.max(0, boss.hp) : sched.maxHp;
+  const bossMax = boss && typeof boss.maxHp === 'number' ? boss.maxHp : sched.maxHp;
+  bossBox.append(barRow('Boss血量', bossHp, bossMax, 'monster-bar'));
+  const damageMap = boss && boss.damage && typeof boss.damage === 'object' ? boss.damage : {};
+  const ranking = Object.entries(damageMap)
+    .map(([uidKey, v]) => ({ uid: uidKey, name: String((v && v.name) || '求生者').slice(0, 24), amount: Number(v && v.amount) || 0 }))
+    .sort((a, b) => b.amount - a.amount);
+  const myDamage = (typeof MP !== 'undefined' && MP.uid && damageMap[MP.uid]) ? (Number(damageMap[MP.uid].amount) || 0) : 0;
+  bossBox.append(el('p', 'hint', '你的今日傷害：' + myDamage + (boss && boss.killerName ? '｜尾刀：' + String(boss.killerName).slice(0, 24) : '') + (bossHp <= 0 && sched.state !== 'upcoming' ? '｜Boss 已被擊敗！' : '')));
+  if (ranking.length) {
+    bossBox.append(el('h3', '', '傷害排行榜'));
+    ranking.slice(0, 10).forEach((r, i) => {
+      const row = el('div', 'mp-row');
+      const main = el('span', 'mp-main');
+      main.append(el('span', 'rank-num', String(i + 1)), el('b', '', r.name + ((typeof MP !== 'undefined' && r.uid === MP.uid) ? '（你）' : '')));
+      row.append(main, el('span', '', '傷害 ' + r.amount));
+      bossBox.append(row);
+    });
+  } else {
+    bossBox.append(el('p', 'mp-empty', sched.state === 'active' ? '尚未有人造成傷害，快來打第一擊！' : '討伐開始後，傷害排行榜即時顯示。'));
+  }
+  const bossActions = el('div', 'actions');
+  const atkBtn = el('button', 'primary', '攻擊世界Boss（精力 2）');
+  atkBtn.disabled = !(sched.state === 'active' && bossHp > 0 && p.alive);
+  atkBtn.onclick = () => { if (typeof mpAttackBoss === 'function') mpAttackBoss(); };
+  bossActions.append(atkBtn);
+  const canClaim = myDamage > 0 && p.bossClaimedDate !== sched.date && (bossHp <= 0 || sched.state === 'ended');
+  if (canClaim) {
+    const claimBtn = el('button', 'primary', '領取參與獎勵（按傷害 ' + myDamage + '）');
+    claimBtn.onclick = () => { if (typeof mpClaimBossReward === 'function') mpClaimBossReward(); };
+    bossActions.append(claimBtn);
+  } else if (p.bossClaimedDate === sched.date) {
+    bossActions.append(el('span', 'hint', '今日 Boss 獎勵已領取。'));
+  }
+  bossBox.append(bossActions);
+  box.append(bossBox);
+
+  const exBox = el('div', 'mini-card');
+  exBox.append(el('b', '', '終局遠征：歸航燈塔'));
+  if (p.expedition) {
+    exBox.append(el('div', 'row-meta', '燈塔守衛者血量 ' + Math.max(0, p.expedition.hp) + '/' + p.expedition.maxHp + '｜攻擊力 ' + p.expedition.atk + ((p.expedition.guildMates || 0) ? '｜公會助陣傷害 +' + p.expedition.guildMates * 10 + '%' : '')));
+    exBox.append(barRow('守衛者', Math.max(0, p.expedition.hp), p.expedition.maxHp, 'monster-bar'));
+    const row = el('div', 'actions');
+    const atk = el('button', 'primary', '攻擊守衛者');
+    atk.onclick = () => act((pl) => Actions.attackExpedition(pl));
+    const flee = el('button', '', '撤退');
+    flee.onclick = () => act((pl) => Actions.fleeExpedition(pl));
+    row.append(atk, flee);
+    exBox.append(row);
+  } else {
+    exBox.append(el('div', 'row-meta', '集齊 10 片燈塔碎片（目前 ' + p.fragments + '/10）可單人或靠公會成員在線助陣出發，擊敗燈塔守衛者得專屬稱號「歸航遠征者」與豐厚獎勵，之後可重複挑戰（守衛者逐次變強）。已勝利 ' + (p.expeditionWins || 0) + ' 次。'));
+    const btn = el('button', 'primary', '出發遠征（精力 20）');
+    btn.disabled = !(p.fragments >= 10 && p.alive);
+    btn.onclick = () => act((pl) => Actions.startExpedition(pl));
+    exBox.append(btn);
+  }
+  box.append(exBox);
+}
+function renderLife() {
+  const box = $('lifePanel');
+  if (!box || !S) return;
+  const p = S.player;
+  box.replaceChildren();
+  const tabs = el('div', 'tabs');
+  for (const [id, label] of [['cook','烹飪'],['home','裝修種植'],['base','島嶼基地'],['dex','釣魚圖鑑'],['sets','裝備套裝']]) {
+    const btn = el('button', lifeTab === id ? 'active' : '', label);
+    btn.onclick = () => { lifeTab = id; renderLife(); };
+    tabs.append(btn);
+  }
+  box.append(tabs);
+  const buffs = activeBuffs(p);
+  if (buffs.length) {
+    for (const b of buffs) box.append(el('div', 'buff-line', 'Buff「' + b.name + '」生效中，剩餘 ' + fmtCountdown(b.until - now()) + '（至 ' + fmtTime(b.until) + ' UTC+8）'));
+  }
+  if (lifeTab === 'cook') {
+    box.append(el('p', 'hint', '用食物／淡水／雞蛋煮菜，進食後獲得跟現實時間倒數的 buff。雞蛋來自雞舍，每日收一次。'));
+    const grid = el('div', 'subgrid');
+    for (const recipe of RECIPES) {
+      const card = el('div', 'mini-card');
+      card.append(el('b', '', recipe.name + '（持有 ' + ((p.dishes || {})[recipe.id] || 0) + '）'));
+      card.append(el('div', 'row-meta', recipe.desc + '｜材料：' + costText(recipe.cost)));
+      const cookBtn = el('button', '', '烹飪');
+      cookBtn.onclick = () => act((pl) => Actions.cook(pl, recipe.id));
+      const eatBtn = el('button', 'primary', '進食');
+      eatBtn.disabled = !((p.dishes || {})[recipe.id] > 0);
+      eatBtn.onclick = () => act((pl) => Actions.eatDish(pl, recipe.id));
+      card.append(cookBtn, document.createTextNode(' '), eatBtn);
+      grid.append(card);
+    }
+    box.append(grid);
+  } else if (lifeTab === 'home') {
+    box.append(el('p', '', '木筏評分：' + raftScore(p) + '（排行榜顯示）。房間、菜園、雞舍、裝修令木筏變成海上屋企。'));
+    const grid = el('div', 'subgrid');
+    for (const [hid, def] of Object.entries(HOME_DEFS)) {
+      const level = p.home[hid] || 0;
+      const card = el('div', 'mini-card');
+      card.append(el('b', '', def.name + ' Lv' + level));
+      card.append(el('div', 'row-meta', def.desc));
+      const btn = el('button', '', (level === 0 ? '建造' : '升級') + '（木材 ' + discountedCost(p, 20 + level * 18) + '＋貝殼幣 ' + discountedCost(p, 25 + level * 30) + '）');
+      btn.disabled = level >= 10;
+      btn.onclick = () => act((pl) => Actions.upgradeHome(pl, hid));
+      card.append(btn);
+      grid.append(card);
+    }
+    box.append(grid);
+    box.append(el('h3', '', '菜園（種植位 ' + (p.home.crops || []).length + '/' + (p.home.garden || 0) * 2 + '）'));
+    const plantBtn = el('button', 'primary', '種菜（淡水 2，約 ' + Math.max(30, 120 - (p.home.garden || 0) * 10) + ' 分鐘收成）');
+    plantBtn.disabled = !(p.home.garden > 0);
+    plantBtn.onclick = () => act((pl) => Actions.plantCrop(pl));
+    box.append(plantBtn);
+    for (const crop of p.home.crops || []) {
+      const row = el('div', 'row');
+      const ready = now() >= crop.readyAt;
+      row.append(el('span', 'row-main', ready ? '蔬菜已成熟，可以收成！' : '蔬菜生長中，還需 ' + fmtCountdown(crop.readyAt - now()) + '（' + fmtTime(crop.readyAt) + ' UTC+8）'));
+      const btn = el('button', ready ? 'primary' : '', '收成');
+      btn.disabled = !ready;
+      btn.onclick = () => act((pl) => Actions.harvestCrop(pl, crop.id));
+      row.append(btn);
+      box.append(row);
+    }
+    box.append(el('h3', '', '雞舍（雞 ' + (p.home.chickens || 0) + '/' + (p.home.coop || 0) * 3 + ' 隻｜雞蛋 ' + (p.eggs || 0) + '）'));
+    const chickenRow = el('div', 'actions');
+    const buyBtn = el('button', '', '買雞（貝殼幣 ' + (50 + (p.home.chickens || 0) * 20) + '）');
+    buyBtn.disabled = !(p.home.coop > 0);
+    buyBtn.onclick = () => act((pl) => Actions.buyChicken(pl));
+    const eggBtn = el('button', 'primary', p.home.lastEggDate === todayKey() ? '今日雞蛋已收' : '收雞蛋（每日一次）');
+    eggBtn.disabled = !(p.home.chickens > 0) || p.home.lastEggDate === todayKey();
+    eggBtn.onclick = () => act((pl) => Actions.collectEggs(pl));
+    chickenRow.append(buyBtn, eggBtn);
+    box.append(chickenRow);
+  } else if (lifeTab === 'base') {
+    if (!p.base.owned) {
+      box.append(el('p', '', '木筏 Lv4、角色 Lv6 後，可佔領無人島建立基地（木材 50＋貝殼幣 200），每日領取產出。你目前木筏 Lv' + p.raftLevel + '、角色 Lv' + p.level + '。'));
+      const btn = el('button', 'primary', '登島建基地');
+      btn.onclick = () => act((pl) => Actions.claimBase(pl));
+      box.append(btn);
+    } else {
+      box.append(el('p', '', '島嶼基地 Lv' + p.base.level + '｜木筏評分 ' + raftScore(p) + '。每日產出於現實午夜重置。'));
+      const row = el('div', 'actions');
+      const claimBtn = el('button', 'primary', p.base.lastClaimDate === todayKey() ? '今日產出已領' : '領取今日基地產出');
+      claimBtn.disabled = p.base.lastClaimDate === todayKey();
+      claimBtn.onclick = () => act((pl) => Actions.claimBaseDaily(pl));
+      const upBtn = el('button', '', '升級基地（木材 ' + discountedCost(p, 40 + p.base.level * 30) + '＋貝殼幣 ' + discountedCost(p, 60 + p.base.level * 50) + '）');
+      upBtn.onclick = () => act((pl) => Actions.upgradeBase(pl));
+      row.append(claimBtn, upBtn);
+      box.append(row);
+      const grid = el('div', 'subgrid');
+      for (const [fid, def] of Object.entries(BASE_DEFS)) {
+        const level = p.base.facilities[fid] || 0;
+        const card = el('div', 'mini-card');
+        card.append(el('b', '', def.name + ' Lv' + level));
+        card.append(el('div', 'row-meta', def.desc));
+        const btn = el('button', '', (level === 0 ? '建造' : '升級') + '（木材 ' + discountedCost(p, 25 + level * 20) + '＋貝殼幣 ' + discountedCost(p, 30 + level * 35) + '）');
+        btn.onclick = () => act((pl) => Actions.upgradeBaseFacility(pl, fid));
+        card.append(btn);
+        grid.append(card);
+      }
+      box.append(grid);
+    }
+  } else if (lifeTab === 'dex') {
+    const caught = Object.keys(p.fishDex || {}).length;
+    box.append(el('p', '', '釣魚圖鑑收集進度：' + caught + '/24 種。釣到魚時隨機收錄，傳說魚全服廣播，集齊 12／24 種有成就獎勵。深海海域與幸運更容易釣到稀有魚。'));
+    box.append(barRow('圖鑑', caught, 24, 'exp'));
+    const grid = el('div', 'dex-grid');
+    for (const fish of FISH_SPECIES) {
+      const count = (p.fishDex || {})[fish.id] || 0;
+      const item = el('div', 'dex-item r' + fish.rarity + (count ? '' : ' missing'));
+      item.append(el('b', '', count ? fish.name : '未收錄'));
+      item.append(el('div', '', FISH_RARITY_NAMES[fish.rarity] + (count ? '｜釣到 ' + count + ' 次' : '')));
+      grid.append(item);
+    }
+    box.append(grid);
+  } else if (lifeTab === 'sets') {
+    const counts = setCounts(p);
+    box.append(el('p', 'hint', '掉落裝備隨機帶套裝標籤，裝備同套裝 2 件／4 件啟動效果。在裝備背包裝備或分解。'));
+    const grid = el('div', 'subgrid');
+    for (const id of SET_IDS) {
+      const def = SET_DEFS[id];
+      const card = el('div', 'mini-card');
+      card.append(el('b', '', def.name + ' ' + (counts[id] || 0) + '/4'));
+      card.append(el('div', 'row-meta', '2 件：' + def.two + ((counts[id] || 0) >= 2 && (counts[id] || 0) < 4 ? '（生效中）' : '')));
+      card.append(el('div', 'row-meta', '4 件：' + def.four + ((counts[id] || 0) >= 4 ? '（生效中）' : '')));
+      grid.append(card);
+    }
+    box.append(grid);
+    const equipped = equippedItems(p);
+    box.append(el('h3', '', '目前已裝備'));
+    if (!equipped.length) box.append(el('p', 'mp-empty', '尚未裝備任何掉落裝備。'));
+    for (const item of equipped) box.append(el('div', 'row', item.name + '｜' + (SET_DEFS[item.setId] ? SET_DEFS[item.setId].name : '') + '｜' + QUALITIES[item.quality] + ' Lv' + item.level));
+  }
 }
 
 function settleOffline(p) {
@@ -1977,7 +2700,9 @@ function survivalTick(p) {
   if (intervals < 1 || !p.alive) { if (intervals >= 1) p.lastSurvivalAt = now(); return false; }
   const n = Math.min(intervals, 24);
   p.lastSurvivalAt += intervals * 5 * 60 * 1000;
-  p.energy = clamp(p.energy + (hasTalent(p, 'diligent') ? 8 : 5) * n, 0, p.maxEnergy);
+  p.energy = clamp(p.energy + (hasTalent(p, 'diligent') ? 8 * talentPower(p, 'diligent') : 5) * n, 0, p.maxEnergy);
+  const regen = buffValue(p, 'regen');
+  if (regen > 0 && p.hp > 0) p.hp = clamp(p.hp + regen * n, 0, p.maxHp);
   p.thirst = clamp(p.thirst - (hasTalent(p, 'water_saver') ? 1 : 2) * n, 0, 100);
   p.hunger = clamp(p.hunger - 2 * n, 0, 100);
   const purifierRate = effectiveToolLevel(p, 'purifier') + (affixTotals(p).waterProd || 0) + (p.facilities.storage || 0);
@@ -2046,6 +2771,7 @@ function startGame(data, resumed) {
   $('gameScreen').classList.remove('hidden');
   if (resumed) {
     addLog('歡迎回來，' + player.name + '。你的木筏仍在，世界第 ' + dayCount(player) + ' 日。', 'good');
+    addLog('今日特殊日子：' + specialDay().name + '——' + specialDay().desc + ' 世界Boss 每日 21:00–21:30（UTC+8）出現。', 'event');
     if (offlineSummary) { addLog(offlineSummary, 'info'); toast(offlineSummary); }
   }
   save();
@@ -2077,6 +2803,8 @@ async function join() {
   addLog('歡迎來到漂流者世界，' + name + '。求生開始：先釣魚／打撈，收集木材擴建木筏。', 'good');
   addLog('你有 3 點屬性點，可在「屬性與技能」分配；背包裡有 1 個寶箱可以開啟。', 'info');
   addLog('世界頻道是真連線，可以向其他求生者求救、聊天或交易。', 'info');
+  addLog('今日特殊日子：' + specialDay().name + '——' + specialDay().desc + ' 世界Boss 每日 21:00–21:30（UTC+8）出現，全服合力討伐。', 'event');
+  addLog('新玩法：公會互助、救援、決鬥送禮、釣魚圖鑑、烹飪 buff、裝修種植養雞、登島基地、裝備套裝、天賦升級進化、終局遠征，全部跟現實時間。', 'info');
   startGame({ player, log: S.log }, false);
   broadcast('新求生者 ' + name + ' 漂流至這片海域，祝他平安。');
 }
@@ -2104,6 +2832,19 @@ $('tradeForm').addEventListener('submit', (e) => {
   e.preventDefault();
   if (typeof mpCreateTrade === 'function') mpCreateTrade();
 });
+$('guildCreateForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const input = $('guildNameInput');
+  if (typeof mpCreateGuild === 'function') mpCreateGuild(input.value);
+  input.value = '';
+});
+$('guildChatForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const input = $('guildChatInput');
+  if (typeof mpSendGuildChat === 'function' && mpSendGuildChat(input.value)) input.value = '';
+});
+$('visitCloseBtn').addEventListener('click', () => $('visitOverlay').classList.add('hidden'));
+$('visitOverlay').addEventListener('click', (e) => { if (e.target === $('visitOverlay')) $('visitOverlay').classList.add('hidden'); });
 
 // ================= 多人連線（Firebase） =================
 const firebaseConfig = {
@@ -2121,6 +2862,9 @@ const MP = {
   presence: {}, leaderboard: [], trades: {},
   pendingChat: [], pendingBroadcasts: [],
   lastChatAt: 0, syncTimer: null, paying: new Set(), restoredChecked: false,
+  boss: null, bossDate: '', bossRef: null, lastBossAttackAt: 0,
+  guilds: {}, guildChatMsgs: [], guildChatRef: null, guildChatGuildId: '',
+  rescues: {}, duels: {}, gifts: {}, claiming: new Set(), visitUid: '',
 };
 function mpSetBadge(state) {
   const badge = $('connBadge');
@@ -2152,7 +2896,7 @@ function mpInit(hasLocalSave) {
   MP.db.ref('.info/connected').on('value', (snap) => {
     MP.connected = snap.val() === true;
     mpSetBadge(MP.connected ? 'on' : 'off');
-    if (MP.connected && MP.uid && S) { mpSetPresence(); mpSyncNow(); mpFlushQueues(); }
+    if (MP.connected && MP.uid && S) { mpSetPresence(); mpSyncNow(); mpFlushQueues(); if (!S.player.alive) mpCreateRescue('遇難中'); mpCheckRescued(); mpCheckDuelReward(); mpCheckGifts(); }
   });
   firebase.auth().onAuthStateChanged(async (user) => {
     if (!user) return;
@@ -2211,9 +2955,9 @@ function mpSetupListeners() {
         level: Number(v.level) || 1, raftLevel: Number(v.raftLevel) || 1,
         coins: Number(v.coins) || 0, fragments: Number(v.fragments) || 0,
         title: typeof v.title === 'string' ? v.title.slice(0, 24) : '',
-        talents: toArray(v.talents),
+        talents: toArray(v.talents), score: Number(v.score) || 0, power: Number(v.power) || 0, guildName: typeof v.guildName === 'string' ? v.guildName.slice(0, 24) : '',
       }))
-      .sort((a, b) => b.raftLevel - a.raftLevel || b.level - a.level || b.coins - a.coins);
+      .sort((a, b) => b.raftLevel - a.raftLevel || b.score - a.score || b.level - a.level || b.coins - a.coins);
     renderLeaderboard();
   });
   MP.db.ref('trades').orderByChild('createdAt').limitToLast(100).on('value', (snap) => {
@@ -2221,6 +2965,66 @@ function mpSetupListeners() {
     renderTrades();
     mpCheckPayouts();
   });
+  mpListenBoss();
+  MP.db.ref('guilds').orderByChild('createdAt').limitToLast(50).on('value', (snap) => {
+    MP.guilds = snap.val() || {};
+    if (S && S.player.guildId) mpListenGuildChat();
+    renderSocial();
+  });
+  MP.db.ref('rescues').orderByChild('at').limitToLast(50).on('value', (snap) => {
+    MP.rescues = snap.val() || {};
+    renderSocial();
+    mpCheckRescued();
+  });
+  MP.db.ref('duels').orderByChild('createdAt').limitToLast(100).on('value', (snap) => {
+    MP.duels = snap.val() || {};
+    renderSocial();
+    mpCheckDuelReward();
+  });
+  if (MP.uid) {
+    MP.db.ref('gifts').orderByChild('toUid').equalTo(MP.uid).limitToLast(50).on('value', (snap) => {
+      MP.gifts = snap.val() || {};
+      renderSocial();
+      mpCheckGifts();
+    });
+  }
+}
+function mpListenBoss() {
+  if (!MP.db) return;
+  const date = todayKey();
+  if (MP.bossDate === date && MP.bossRef) return;
+  if (MP.bossRef) MP.bossRef.off();
+  MP.bossDate = date;
+  MP.boss = null;
+  MP.bossRef = MP.db.ref('boss/' + date);
+  MP.bossRef.on('value', (snap) => {
+    MP.boss = snap.val() || null;
+    if (S) renderWorld();
+  });
+}
+function mpListenGuildChat() {
+  if (!MP.db || !S || !S.player.guildId) return;
+  const gid = S.player.guildId;
+  if (MP.guildChatGuildId === gid && MP.guildChatRef) return;
+  if (MP.guildChatRef) MP.guildChatRef.off();
+  MP.guildChatGuildId = gid;
+  MP.guildChatMsgs = [];
+  MP.guildChatRef = MP.db.ref('guilds/' + gid + '/chat').limitToLast(50);
+  MP.guildChatRef.on('child_added', (snap) => {
+    const v = snap.val();
+    if (!v || typeof v.text !== 'string') return;
+    MP.guildChatMsgs.push({ name: String(v.name || '成員').slice(0, 24), text: v.text.slice(0, 200), at: typeof v.at === 'number' ? v.at : now() });
+    MP.guildChatMsgs = MP.guildChatMsgs.slice(-50);
+    renderGuildChat();
+  });
+}
+function renderGuildChat() {
+  const box = $('guildChat');
+  if (!box) return;
+  box.replaceChildren();
+  if (!MP.guildChatMsgs.length) box.append(el('div', 'log-line', '公會聊天室暫時安靜，說句話吧。'));
+  for (const m of MP.guildChatMsgs) box.append(el('div', 'log-line', fmtTime(m.at) + ' ' + m.name + '：' + m.text));
+  box.scrollTop = box.scrollHeight;
 }
 function mpRebuildChat() {
   if (!S) return;
@@ -2292,8 +3096,19 @@ function mpSummary() {
   return {
     name: p.name, level: p.level, raftLevel: p.raftLevel,
     coins: p.resources.coins, fragments: p.fragments, title: p.title || '',
-    talents: p.talents || [], nodeId: p.nodeId,
+    talents: p.talents || [], talentLevels: p.talentLevels || {}, nodeId: p.nodeId,
+    score: raftScore(p), power: playerPower(p), alive: !!p.alive,
+    guildId: p.guildId || '', guildName: p.guildName || '',
+    facilities: p.facilities || {}, home: { room: p.home.room || 0, garden: p.home.garden || 0, coop: p.home.coop || 0, decor: p.home.decor || 0, chickens: p.home.chickens || 0 },
+    baseOwned: !!(p.base && p.base.owned), baseLevel: (p.base && p.base.level) || 0,
+    achievements: (p.achievements || []).length, dex: Object.keys(p.fishDex || {}).length,
+    pet: p.pet ? { name: p.pet.name, level: p.pet.level } : null,
+    expeditionWins: p.expeditionWins || 0,
   };
+}
+function mpGuildMateCount() {
+  if (!S || !S.player.guildId) return 0;
+  return Object.entries(MP.presence).filter(([uidKey, v]) => uidKey !== MP.uid && v && v.guildId === S.player.guildId).length;
 }
 function mpSetPresence() {
   if (!MP.db || !MP.uid || !S) return;
@@ -2324,10 +3139,19 @@ function mpOnGameStart() {
   renderOnline();
   renderLeaderboard();
   renderTrades();
-  if (MP.uid) { mpSetPresence(); mpSyncNow(); mpFlushQueues(); mpCheckPayouts(); }
+  renderSocial();
+  if (MP.uid) {
+    mpSetPresence(); mpSyncNow(); mpFlushQueues(); mpCheckPayouts();
+    mpListenBoss();
+    if (S && !S.player.alive) mpCreateRescue('遇難中');
+    if (S && S.player.guildId) mpListenGuildChat();
+    mpCheckRescued(); mpCheckDuelReward(); mpCheckGifts();
+  }
 }
 function mpDeleteCharacter() {
   if (!MP.db || !MP.uid) return;
+  if (S && S.player.guildId) MP.db.ref('guilds/' + S.player.guildId + '/members/' + MP.uid).remove().catch(() => {});
+  MP.db.ref('rescues/' + MP.uid).remove().catch(() => {});
   MP.db.ref('presence/' + MP.uid).remove().catch(() => {});
   MP.db.ref('players/' + MP.uid).remove().catch(() => {});
   for (const [id, t] of Object.entries(MP.trades)) {
@@ -2363,8 +3187,15 @@ function renderOnline() {
     const tag = talentTagEl(v.talents);
     if (tag) main.append(tag);
     const nodeName = NODE_BY_ID[v.nodeId] ? NODE_BY_ID[v.nodeId].name : '';
-    main.append(el('div', 'mp-meta', 'Lv' + (Number(v.level) || 1) + '｜木筏 Lv' + (Number(v.raftLevel) || 1) + (nodeName ? '｜' + nodeName : '')));
+    main.append(el('div', 'mp-meta', 'Lv' + (Number(v.level) || 1) + '｜木筏 Lv' + (Number(v.raftLevel) || 1) + '（評分 ' + (Number(v.score) || 0) + '）｜戰力 ' + (Number(v.power) || 0) + (nodeName ? '｜' + nodeName : '') + (v.guildName ? '｜公會「' + String(v.guildName).slice(0, 24) + '」' : '') + (v.alive === false ? '｜遇難中' : '')));
     row.append(main);
+    if (uidKey !== MP.uid && S) {
+      const visitBtn = el('button', '', '參觀木筏');
+      visitBtn.onclick = () => mpVisitRaft(uidKey);
+      const duelBtn = el('button', '', '決鬥挑戰');
+      duelBtn.onclick = () => mpChallengeDuel(uidKey);
+      row.append(visitBtn, duelBtn);
+    }
     box.append(row);
   }
 }
@@ -2384,8 +3215,8 @@ function renderLeaderboard() {
     const tag = talentTagEl(v.talents);
     if (tag) main.append(tag);
     main.append(el('div', 'mp-meta',
-      (v.title ? '「' + v.title + '」' : '') + '木筏 Lv' + v.raftLevel + '｜角色 Lv' + v.level +
-      '｜貝殼幣 ' + v.coins + '｜燈塔碎片 ' + v.fragments + '/10'));
+      (v.title ? '「' + v.title + '」' : '') + '木筏 Lv' + v.raftLevel + '（評分 ' + v.score + '）｜角色 Lv' + v.level + '｜戰力 ' + v.power +
+      '｜貝殼幣 ' + v.coins + '｜燈塔碎片 ' + v.fragments + '/10' + (v.guildName ? '｜公會「' + v.guildName + '」' : '')));
     row.append(main);
     box.append(row);
   });
@@ -2493,6 +3324,589 @@ function mpCheckPayouts() {
     });
   }
 }
+
+// ---- 世界Boss ----
+function mpAttackBoss() {
+  if (!S) return;
+  const sched = bossSchedule();
+  if (sched.state !== 'active') { toast('世界Boss 只在每日 21:00–21:30（UTC+8）出現，距離出現還有 ' + fmtCountdown(sched.target - now()) + '。'); return; }
+  if (!MP.db || !MP.uid) { toast('尚未連上伺服器，連線後才可討伐世界Boss。'); return; }
+  const p = S.player;
+  if (!p.alive) { toast('你遇難中，請先等待救援。'); return; }
+  if (now() - MP.lastBossAttackAt < 3000) { toast('攻擊冷卻中，請等 ' + Math.ceil((3000 - (now() - MP.lastBossAttackAt)) / 1000) + ' 秒。'); return; }
+  if (p.energy < 2) { toast('精力不足，攻擊 Boss 需要精力 2，進食或等待回復。'); return; }
+  if (MP.boss && MP.bossDate === sched.date && typeof MP.boss.hp === 'number' && MP.boss.hp <= 0) { toast('世界Boss 已被擊敗，記得領取獎勵。'); return; }
+  MP.lastBossAttackAt = now();
+  p.energy -= 2;
+  const { dmg, crit } = calcDamage(p, 30, 1.4);
+  save(); render();
+  MP.db.ref('boss/' + sched.date).transaction((cur) => {
+    if (!cur) cur = { name: sched.name, maxHp: sched.maxHp, hp: sched.maxHp, damage: {}, createdAt: Date.now() };
+    if (typeof cur.hp !== 'number') cur.hp = cur.maxHp || sched.maxHp;
+    if (cur.hp <= 0) return undefined;
+    if (!cur.damage || typeof cur.damage !== 'object') cur.damage = {};
+    const prev = cur.damage[MP.uid] && typeof cur.damage[MP.uid].amount === 'number' ? cur.damage[MP.uid].amount : 0;
+    cur.damage[MP.uid] = { name: p.name, amount: prev + dmg };
+    cur.hp = Math.max(0, cur.hp - dmg);
+    if (cur.hp <= 0 && !cur.killerUid) { cur.killerUid = MP.uid; cur.killerName = p.name; cur.killedAt = Date.now(); }
+    return cur;
+  }, (err, committed, snap) => {
+    if (!S) return;
+    if (committed) {
+      p.stats.bossDamage = (p.stats.bossDamage || 0) + dmg;
+      const val = snap ? snap.val() : null;
+      addLog('攻擊世界Boss「' + sched.name + '」，造成 ' + dmg + ' 傷害' + (crit ? '（暴擊！）' : '') + (val ? '，Boss 剩 ' + Math.max(0, val.hp) + '/' + val.maxHp : '') + '。', 'combat');
+      showStageLoot('Boss 傷害 ' + dmg + (crit ? '（暴擊）' : ''), crit);
+      setStageAnim('reeling', 800);
+      if (val && val.hp <= 0 && val.killerUid === MP.uid) {
+        broadcast(p.name + ' 打出尾刀，擊敗世界Boss「' + sched.name + '」！全服歡呼！');
+        addLog('你打出尾刀擊敗世界Boss！記得領取參與獎勵與尾刀特別獎勵。', 'event');
+      }
+      gainExp(p, 8);
+    } else if (!err) {
+      toast('Boss 已被擊敗或討伐已結束。');
+      addLog('攻擊未生效：Boss 已被擊敗。', 'info');
+    } else {
+      toast('攻擊 Boss 失敗，請檢查連線後再試。');
+    }
+    save(); render();
+  });
+}
+function mpClaimBossReward() {
+  if (!S || !MP.uid) return;
+  const sched = bossSchedule();
+  const p = S.player;
+  if (p.bossClaimedDate === sched.date) { toast('今日 Boss 獎勵已領取。'); return; }
+  const boss = MP.boss;
+  const myDamage = boss && boss.damage && boss.damage[MP.uid] ? (Number(boss.damage[MP.uid].amount) || 0) : 0;
+  if (myDamage <= 0) { toast('你今日未對 Boss 造成傷害，沒有參與獎勵。'); return; }
+  if (!((boss && boss.hp <= 0) || sched.state === 'ended')) { toast('討伐結束或 Boss 被擊敗後才可領獎。'); return; }
+  p.bossClaimedDate = sched.date;
+  const isKiller = boss && boss.killerUid === MP.uid;
+  const gains = { coins: Math.min(500, 50 + Math.floor(myDamage / 5)) + (isKiller ? 300 : 0), chest: (myDamage >= 300 ? 1 : 0) + (isKiller ? 2 : 0), food: 3 };
+  const gained = addResources(p, gains);
+  addLog('領取世界Boss參與獎勵（傷害 ' + myDamage + (isKiller ? '，尾刀特別獎勵' : '') + '）：' + gained + '。', 'good');
+  toast('Boss 獎勵：' + gained);
+  gainExp(p, 30);
+  save(); render();
+}
+// ---- 公會 ----
+function mpCreateGuild(name) {
+  if (!S) return;
+  if (!MP.db || !MP.uid) { toast('尚未連上伺服器，連線後才可建立公會。'); return; }
+  const p = S.player;
+  if (p.guildId) { toast('你已經加入公會「' + p.guildName + '」，請先退出。'); return; }
+  name = String(name || '').trim().slice(0, 20);
+  if (name.length < 2) { toast('公會名稱最少 2 個字。'); return; }
+  if (/[<>"'&]/.test(name)) { toast('公會名稱不可含有特殊符號。'); return; }
+  if (p.resources.coins < 100) { toast('建立公會需要貝殼幣 100。'); return; }
+  const ref = MP.db.ref('guilds').push();
+  const gid = ref.key;
+  p.resources.coins -= 100;
+  save(); render();
+  ref.set({
+    name, leaderUid: MP.uid, leaderName: p.name, createdAt: Date.now(),
+    members: { [MP.uid]: { name: p.name, level: p.level, joinedAt: Date.now() } },
+    warehouse: { wood: 0, water: 0, food: 0, coins: 0 },
+  }).then(() => {
+    p.guildId = gid;
+    p.guildName = name;
+    addLog('公會「' + name + '」建立成功，你是會長。邀請其他求生者加入，一起互助漂流！', 'good');
+    broadcast(p.name + ' 建立公會「' + name + '」，歡迎求生者加入！');
+    mpListenGuildChat();
+    save(); render();
+  }).catch(() => {
+    p.resources.coins += 100;
+    toast('建立公會失敗，貝殼幣已退回。');
+    save(); render();
+  });
+}
+function mpJoinGuild(gid) {
+  if (!S || !MP.db || !MP.uid) { toast('尚未連上伺服器。'); return; }
+  const p = S.player;
+  if (p.guildId) { toast('你已經加入公會，請先退出再加入其他公會。'); return; }
+  const guild = MP.guilds[gid];
+  if (!guild) { toast('找不到此公會。'); return; }
+  const memberCount = guild.members ? Object.keys(guild.members).length : 0;
+  if (memberCount >= 50) { toast('此公會已滿員（50 人）。'); return; }
+  MP.db.ref('guilds/' + gid + '/members/' + MP.uid).set({ name: p.name, level: p.level, joinedAt: Date.now() })
+    .then(() => {
+      p.guildId = gid;
+      p.guildName = String(guild.name || '').slice(0, 20);
+      addLog('你加入了公會「' + p.guildName + '」。公會倉庫可捐獻／提取物資，公會聊天可互相照應。', 'good');
+      broadcast(p.name + ' 加入公會「' + p.guildName + '」！');
+      mpListenGuildChat();
+      save(); render();
+    }).catch(() => toast('加入公會失敗，請稍後再試。'));
+}
+function mpLeaveGuild() {
+  if (!S || !MP.db || !MP.uid || !S.player.guildId) return;
+  const p = S.player;
+  const gid = p.guildId;
+  const gname = p.guildName;
+  MP.db.ref('guilds/' + gid + '/members/' + MP.uid).remove()
+    .then(() => {
+      p.guildId = '';
+      p.guildName = '';
+      if (MP.guildChatRef) { MP.guildChatRef.off(); MP.guildChatRef = null; MP.guildChatGuildId = ''; MP.guildChatMsgs = []; }
+      addLog('你退出了公會「' + gname + '」。', 'info');
+      save(); render();
+    }).catch(() => toast('退出公會失敗，請稍後再試。'));
+}
+function mpGuildWarehouse(res, delta) {
+  if (!S || !MP.db || !MP.uid || !S.player.guildId) { toast('請先加入公會。'); return; }
+  if (!['wood', 'water', 'food', 'coins'].includes(res)) return;
+  const amount = 10;
+  const p = S.player;
+  if (delta > 0 && (p.resources[res] || 0) < amount) { toast('資源不足：捐獻需要' + RES_LABEL[res] + ' ' + amount + '。'); return; }
+  if (delta < 0) {
+    const used = dailyCounter(p, 'guildExtractDate', 'guildExtractAmount');
+    if (used + amount > 30) { toast('今日公會倉庫提取已達上限（每日 30 份），明日再來。'); save(); return; }
+  }
+  MP.db.ref('guilds/' + p.guildId + '/warehouse').transaction((cur) => {
+    if (!cur || typeof cur !== 'object') cur = { wood: 0, water: 0, food: 0, coins: 0 };
+    const have = Number(cur[res]) || 0;
+    if (delta < 0 && have < amount) return undefined;
+    cur[res] = have + delta * amount;
+    return cur;
+  }, (err, committed) => {
+    if (!S) return;
+    if (committed) {
+      if (delta > 0) {
+        p.resources[res] -= amount;
+        addLog('捐獻' + RES_LABEL[res] + ' x' + amount + ' 到公會倉庫。', 'good');
+        gainExp(p, 5);
+      } else {
+        dailyCounter(p, 'guildExtractDate', 'guildExtractAmount');
+        p.guildExtractAmount = (p.guildExtractAmount || 0) + amount;
+        p.resources[res] += amount;
+        addLog('從公會倉庫提取' + RES_LABEL[res] + ' x' + amount + '（今日已提取 ' + p.guildExtractAmount + '/30）。', 'good');
+      }
+      save(); render();
+    } else if (!err) {
+      toast('公會倉庫' + RES_LABEL[res] + '不足，無法提取。');
+    } else {
+      toast('倉庫操作失敗，請稍後再試。');
+    }
+  });
+}
+function mpSendGuildChat(text) {
+  if (!S || !MP.db || !MP.uid || !S.player.guildId) { toast('請先加入公會。'); return false; }
+  text = String(text || '').trim().slice(0, 200);
+  if (!text) return false;
+  MP.db.ref('guilds/' + S.player.guildId + '/chat').push({
+    uid: MP.uid, name: S.player.name, text, at: firebase.database.ServerValue.TIMESTAMP,
+  }).catch(() => toast('公會訊息送出失敗。'));
+  return true;
+}
+// ---- 救援 ----
+function mpCreateRescue(reason) {
+  if (!S || !MP.db || !MP.uid) return;
+  const p = S.player;
+  MP.db.ref('rescues/' + MP.uid).set({
+    uid: MP.uid, name: p.name, nodeId: p.nodeId, reason: String(reason || '遇難').slice(0, 40),
+    status: 'open', at: Date.now(),
+  }).catch(() => {});
+}
+function mpClearRescue() {
+  if (!MP.db || !MP.uid) return;
+  MP.db.ref('rescues/' + MP.uid).update({ status: 'self', clearedAt: Date.now() }).catch(() => {});
+}
+function mpRescuePlayer(victimUid) {
+  if (!S || !MP.db || !MP.uid) { toast('尚未連上伺服器。'); return; }
+  if (victimUid === MP.uid) { toast('不能救援自己，請等待其他求生者。'); return; }
+  const p = S.player;
+  if (!p.alive) { toast('你自己也遇難中，無法救援他人。'); return; }
+  if (p.energy < 10) { toast('救援需要精力 10，進食或等待回復。'); return; }
+  const used = dailyCounter(p, 'rescueDate', 'rescueCount');
+  if (used >= 10) { toast('今日救援次數已達上限（10 次），明日再來。'); save(); return; }
+  const record = MP.rescues[victimUid];
+  if (!record || record.status !== 'open') { toast('這位求生者已被救援或已自行脫險。'); return; }
+  MP.db.ref('rescues/' + victimUid).transaction((cur) => {
+    if (cur && cur.status === 'open') {
+      cur.status = 'rescued';
+      cur.rescuerUid = MP.uid;
+      cur.rescuerName = p.name;
+      cur.rescuedAt = Date.now();
+      return cur;
+    }
+    return undefined;
+  }, (err, committed) => {
+    if (!S) return;
+    if (committed) {
+      p.energy -= 10;
+      dailyCounter(p, 'rescueDate', 'rescueCount');
+      p.rescueCount = (p.rescueCount || 0) + 1;
+      p.stats.rescues = (p.stats.rescues || 0) + 1;
+      const gained = addResources(p, { coins: 40, food: 2 });
+      addLog('你划向' + String(record.name || '求生者').slice(0, 24) + '的木筏，成功將他救起！獎勵：' + gained + '。', 'good');
+      broadcast(p.name + ' 成功救援遇難的 ' + String(record.name || '求生者').slice(0, 24) + '，海上互助精神可嘉！');
+      toast('救援成功：' + gained);
+      gainExp(p, 30);
+      checkAchievements(p);
+      save(); render();
+    } else if (!err) {
+      toast('手快有手慢無，這位求生者已被其他人救援。');
+    } else {
+      toast('救援失敗，請稍後再試。');
+    }
+  });
+}
+function mpCheckRescued() {
+  if (!S || !MP.db || !MP.uid) return;
+  const record = MP.rescues[MP.uid];
+  if (!record || record.status !== 'rescued' || record.victimClaimed || MP.claiming.has('rescue')) return;
+  if (S.player.alive) return;
+  MP.claiming.add('rescue');
+  MP.db.ref('rescues/' + MP.uid).transaction((cur) => {
+    if (cur && cur.status === 'rescued' && !cur.victimClaimed) {
+      cur.victimClaimed = true;
+      return cur;
+    }
+    return undefined;
+  }, (err, committed) => {
+    MP.claiming.delete('rescue');
+    if (committed && S && !S.player.alive) {
+      const p = S.player;
+      p.alive = true;
+      p.hp = p.maxHp;
+      p.thirst = 60; p.hunger = 60;
+      p.raftHp = Math.max(30, Math.floor(p.raftMaxHp / 2));
+      p.nodeId = 'shallows';
+      const gained = addResources(p, { coins: 20, food: 2, water: 2 });
+      addLog(String(record.rescuerName || '一位求生者').slice(0, 24) + ' 划來救起了你，資源毫髮無損，回到淺海漂流區。互助獎勵：' + gained + '。', 'event');
+      toast('你被 ' + String(record.rescuerName || '求生者').slice(0, 24) + ' 救起了！');
+      save(); render();
+    }
+  });
+}
+// ---- 參觀與送禮 ----
+function mpVisitRaft(uidKey) {
+  const v = MP.presence[uidKey];
+  if (!v) { toast('這位求生者已離線。'); return; }
+  MP.visitUid = uidKey;
+  const name = String(v.name || '求生者').slice(0, 24);
+  $('visitTitle').textContent = '參觀 ' + name + ' 的木筏';
+  const body = $('visitBody');
+  body.replaceChildren();
+  const nodeName = NODE_BY_ID[v.nodeId] ? NODE_BY_ID[v.nodeId].name : '海上';
+  const home = v.home || {};
+  const fac = v.facilities || {};
+  const lines = [
+    (v.title ? '稱號「' + String(v.title).slice(0, 24) + '」｜' : '') + 'Lv' + (Number(v.level) || 1) + ' 求生者｜戰力 ' + (Number(v.power) || 0),
+    '木筏 Lv' + (Number(v.raftLevel) || 1) + '｜木筏評分 ' + (Number(v.score) || 0) + '｜目前在' + nodeName + (v.alive === false ? '｜遇難中' : ''),
+    v.guildName ? '公會「' + String(v.guildName).slice(0, 24) + '」' : '未加入公會',
+    '裝修：房間 Lv' + (Number(home.room) || 0) + '｜菜園 Lv' + (Number(home.garden) || 0) + '｜雞舍 Lv' + (Number(home.coop) || 0) + '（雞 ' + (Number(home.chickens) || 0) + ' 隻）｜佈置 Lv' + (Number(home.decor) || 0),
+    '設施：儲水桶 Lv' + (Number(fac.storage) || 0) + '｜烤魚架 Lv' + (Number(fac.grill) || 0) + '｜瞭望台 Lv' + (Number(fac.lookout) || 0) + '｜捕魚陷阱 Lv' + (Number(fac.trap) || 0),
+    (v.baseOwned ? '島嶼基地 Lv' + (Number(v.baseLevel) || 1) : '尚未建立島嶼基地') + '｜成就 ' + (Number(v.achievements) || 0) + ' 個｜魚圖鑑 ' + (Number(v.dex) || 0) + '/24｜遠征勝利 ' + (Number(v.expeditionWins) || 0) + ' 次',
+    v.pet ? '夥伴：' + String(v.pet.name || '').slice(0, 16) + ' Lv' + (Number(v.pet.level) || 1) : '尚未有夥伴',
+    '燈塔碎片 ' + (Number(v.fragments) || 0) + '/10',
+  ];
+  for (const line of lines) body.append(el('p', '', line));
+  const talentLine = el('p', '', '天賦：');
+  const tags = toArray(v.talents).map((id) => TALENT_BY_ID[id]).filter(Boolean);
+  if (tags.length) {
+    for (const t of tags) {
+      const lv = clamp(Math.round(Number((v.talentLevels || {})[t.id]) || 1), 1, 5);
+      talentLine.append(el('span', 'talent-tag rarity-' + t.rarity, TALENT_RARITIES[t.rarity].name + '・' + (lv >= 5 ? (TALENT_EVOLVED[t.id] || t.name) : t.name) + ' Lv' + lv));
+    }
+  } else talentLine.append(document.createTextNode('未覺醒'));
+  body.append(talentLine);
+  body.append(el('p', 'hint', '送禮每日最多 5 次；對方上線時自動收到。也可以向他發起決鬥挑戰（每日最多 5 次）。'));
+  const actions = $('visitActions');
+  actions.replaceChildren();
+  for (const [res, amount, label] of [['food', 5, '送食物 x5'], ['water', 5, '送淡水 x5'], ['coins', 20, '送貝殼幣 x20']]) {
+    const btn = el('button', '', label);
+    btn.onclick = () => mpSendGift(uidKey, res, amount);
+    actions.append(btn);
+  }
+  const duelBtn = el('button', 'primary', '決鬥挑戰');
+  duelBtn.onclick = () => { $('visitOverlay').classList.add('hidden'); mpChallengeDuel(uidKey); };
+  actions.append(duelBtn);
+  $('visitOverlay').classList.remove('hidden');
+}
+function mpSendGift(toUid, res, amount) {
+  if (!S || !MP.db || !MP.uid) { toast('尚未連上伺服器。'); return; }
+  if (!['food', 'water', 'coins'].includes(res) || amount < 1 || amount > 50) { toast('禮物無效。'); return; }
+  const p = S.player;
+  const used = dailyCounter(p, 'giftDate', 'giftCount');
+  if (used >= 5) { toast('今日送禮已達上限（5 次），明日再來。'); save(); return; }
+  if ((p.resources[res] || 0) < amount) { toast('資源不足：需要' + RES_LABEL[res] + ' ' + amount + '。'); return; }
+  const target = MP.presence[toUid];
+  const toName = target ? String(target.name || '求生者').slice(0, 24) : '求生者';
+  p.resources[res] -= amount;
+  p.giftCount = used + 1;
+  save(); render();
+  MP.db.ref('gifts').push({
+    fromUid: MP.uid, fromName: p.name, toUid, toName, res, amount,
+    claimed: false, createdAt: Date.now(),
+  }).then(() => {
+    p.stats.giftsSent = (p.stats.giftsSent || 0) + 1;
+    addLog('送禮給 ' + toName + '：' + RES_LABEL[res] + ' x' + amount + '（今日送禮 ' + p.giftCount + '/5）。', 'good');
+    toast('禮物已送出，對方上線時收到。');
+    save(); render();
+  }).catch(() => {
+    p.resources[res] += amount;
+    p.giftCount = Math.max(0, p.giftCount - 1);
+    toast('送禮失敗，資源已退回。');
+    save(); render();
+  });
+}
+function mpCheckGifts() {
+  if (!S || !MP.db || !MP.uid) return;
+  for (const [id, g] of Object.entries(MP.gifts)) {
+    if (!g || g.toUid !== MP.uid || g.claimed || MP.claiming.has('gift' + id)) continue;
+    if (!['food', 'water', 'coins', 'wood'].includes(g.res)) continue;
+    const amount = clamp(Math.round(Number(g.amount) || 0), 0, 50);
+    if (amount < 1) continue;
+    MP.claiming.add('gift' + id);
+    MP.db.ref('gifts/' + id).transaction((cur) => {
+      if (cur && cur.toUid === MP.uid && !cur.claimed) {
+        cur.claimed = true;
+        cur.claimedAt = Date.now();
+        return cur;
+      }
+      return undefined;
+    }, (err, committed) => {
+      MP.claiming.delete('gift' + id);
+      if (committed && S) {
+        S.player.resources[g.res] = (S.player.resources[g.res] || 0) + amount;
+        addLog('收到 ' + String(g.fromName || '求生者').slice(0, 24) + ' 的禮物：' + RES_LABEL[g.res] + ' x' + amount + '。', 'good');
+        toast('收到禮物：' + RES_LABEL[g.res] + ' x' + amount);
+        save(); render();
+      }
+    });
+  }
+}
+// ---- 決鬥 ----
+function mpChallengeDuel(targetUid) {
+  if (!S || !MP.db || !MP.uid) { toast('尚未連上伺服器。'); return; }
+  if (targetUid === MP.uid) { toast('不能挑戰自己。'); return; }
+  const p = S.player;
+  if (!p.alive) { toast('你遇難中，無法決鬥。'); return; }
+  const target = MP.presence[targetUid];
+  if (!target) { toast('對方已離線，無法挑戰。'); return; }
+  const used = dailyCounter(p, 'duelDate', 'duelCount');
+  if (used >= 5) { toast('今日決鬥挑戰已達上限（5 次），明日再來。'); save(); return; }
+  const pending = Object.values(MP.duels).some((d) => d && d.status === 'pending' && d.challengerUid === MP.uid && d.targetUid === targetUid);
+  if (pending) { toast('你已向對方發出挑戰，等待對方接受。'); return; }
+  p.duelCount = used + 1;
+  save();
+  MP.db.ref('duels').push({
+    challengerUid: MP.uid, challengerName: p.name, challengerPower: playerPower(p),
+    targetUid, targetName: String(target.name || '求生者').slice(0, 24), targetPower: Number(target.power) || 0,
+    status: 'pending', createdAt: Date.now(),
+  }).then(() => {
+    addLog('你向 ' + String(target.name || '求生者').slice(0, 24) + ' 發出決鬥挑戰（今日 ' + p.duelCount + '/5），等待對方接受。', 'info');
+    toast('挑戰已送出，等待對方接受。');
+    save(); render();
+  }).catch(() => {
+    p.duelCount = Math.max(0, p.duelCount - 1);
+    toast('挑戰送出失敗。');
+    save(); render();
+  });
+}
+function mpRespondDuel(id, accept) {
+  if (!S || !MP.db || !MP.uid) return;
+  const d = MP.duels[id];
+  if (!d || d.status !== 'pending' || d.targetUid !== MP.uid) { toast('這場挑戰已處理。'); return; }
+  const p = S.player;
+  if (!accept) {
+    MP.db.ref('duels/' + id).update({ status: 'declined', respondedAt: Date.now() })
+      .then(() => { addLog('你婉拒了 ' + String(d.challengerName || '求生者').slice(0, 24) + ' 的決鬥挑戰。', 'info'); save(); render(); })
+      .catch(() => toast('操作失敗，請稍後再試。'));
+    return;
+  }
+  if (!p.alive) { toast('你遇難中，無法接受決鬥。'); return; }
+  const myPower = playerPower(p);
+  const challengerScore = (Number(d.challengerPower) || 0) * (0.8 + Math.random() * 0.45);
+  const myScore = myPower * (0.8 + Math.random() * 0.45);
+  const iWin = myScore >= challengerScore;
+  const winnerUid = iWin ? MP.uid : d.challengerUid;
+  const winnerName = iWin ? p.name : String(d.challengerName || '求生者').slice(0, 24);
+  const loserName = iWin ? String(d.challengerName || '求生者').slice(0, 24) : p.name;
+  MP.db.ref('duels/' + id).transaction((cur) => {
+    if (cur && cur.status === 'pending' && cur.targetUid === MP.uid) {
+      cur.status = 'done';
+      cur.targetPower = myPower;
+      cur.winnerUid = winnerUid;
+      cur.winnerName = winnerName;
+      cur.loserName = loserName;
+      cur.rewardClaimed = false;
+      cur.finishedAt = Date.now();
+      return cur;
+    }
+    return undefined;
+  }, (err, committed) => {
+    if (committed) {
+      broadcast('決鬥結果：' + winnerName + ' 擊敗 ' + loserName + '，贏得海上決鬥！');
+      addLog('決鬥結算：' + winnerName + ' 勝出（你的戰力 ' + myPower + '，對方戰力 ' + (Number(d.challengerPower) || 0) + '，含隨機發揮）。', iWin ? 'good' : 'bad');
+      save(); render();
+      mpCheckDuelReward();
+    } else if (!err) {
+      toast('這場挑戰已被處理。');
+    } else {
+      toast('決鬥結算失敗，請稍後再試。');
+    }
+  });
+}
+function mpCheckDuelReward() {
+  if (!S || !MP.db || !MP.uid) return;
+  for (const [id, d] of Object.entries(MP.duels)) {
+    if (!d || d.status !== 'done' || d.winnerUid !== MP.uid || d.rewardClaimed || MP.claiming.has('duel' + id)) continue;
+    MP.claiming.add('duel' + id);
+    MP.db.ref('duels/' + id).transaction((cur) => {
+      if (cur && cur.status === 'done' && cur.winnerUid === MP.uid && !cur.rewardClaimed) {
+        cur.rewardClaimed = true;
+        return cur;
+      }
+      return undefined;
+    }, (err, committed) => {
+      MP.claiming.delete('duel' + id);
+      if (committed && S) {
+        const p = S.player;
+        p.stats.duelsWon = (p.stats.duelsWon || 0) + 1;
+        const gained = addResources(p, { coins: 60, food: 2 });
+        addLog('決鬥勝利獎勵：' + gained + '（累計勝場 ' + p.stats.duelsWon + '，勝出 10 場得稱號「海上決鬥者」）。', 'good');
+        toast('決鬥勝利：' + gained);
+        gainExp(p, 25);
+        checkAchievements(p);
+        save(); render();
+      }
+    });
+  }
+  // 記錄敗場（只記一次，存檔記住已見決鬥）
+  if (!Array.isArray(S.player.duelSeen)) S.player.duelSeen = [];
+  let lostChanged = false;
+  for (const [id, d] of Object.entries(MP.duels)) {
+    if (!d || d.status !== 'done' || S.player.duelSeen.includes(id)) continue;
+    S.player.duelSeen.push(id);
+    S.player.duelSeen = S.player.duelSeen.slice(-100);
+    lostChanged = true;
+    const iLost = (d.challengerUid === MP.uid || d.targetUid === MP.uid) && d.winnerUid !== MP.uid;
+    if (iLost && d.finishedAt && Date.now() - d.finishedAt < 7 * 86400000) {
+      S.player.stats.duelsLost = (S.player.stats.duelsLost || 0) + 1;
+    }
+  }
+  if (lostChanged) save();
+}
+// ---- 社交面板渲染 ----
+function renderSocial() {
+  const box = $('socialPanel');
+  if (!box) return;
+  const createForm = $('guildCreateForm');
+  const chatBox = $('guildChatBox');
+  if (!S) {
+    box.replaceChildren(el('p', 'mp-empty', '連接中…'));
+    if (createForm) createForm.classList.add('hidden');
+    if (chatBox) chatBox.classList.add('hidden');
+    return;
+  }
+  const p = S.player;
+  box.replaceChildren();
+
+  // 救援
+  box.append(el('h3', '', '救援求救'));
+  const openRescues = Object.entries(MP.rescues)
+    .filter(([, r]) => r && r.status === 'open' && typeof r.name === 'string')
+    .sort((a, b) => (Number(a[1].at) || 0) - (Number(b[1].at) || 0));
+  if (!openRescues.length) box.append(el('p', 'mp-empty', '目前沒有求生者遇難求救，海面平安。'));
+  for (const [uidKey, r] of openRescues.slice(0, 10)) {
+    const row = el('div', 'mp-row');
+    const main = el('span', 'mp-main');
+    main.append(el('b', '', String(r.name).slice(0, 24) + (uidKey === MP.uid ? '（你）' : '')));
+    main.append(el('div', 'mp-meta', '在' + (NODE_BY_ID[r.nodeId] ? NODE_BY_ID[r.nodeId].name : '海上') + '遇難（' + String(r.reason || '遇難').slice(0, 40) + '）｜' + fmtTime(Number(r.at) || now()) + ' 求救'));
+    row.append(main);
+    if (uidKey !== MP.uid) {
+      const btn = el('button', 'primary', '救援（精力 10）');
+      btn.disabled = !p.alive || p.energy < 10;
+      btn.onclick = () => mpRescuePlayer(uidKey);
+      row.append(btn);
+    } else {
+      row.append(el('span', 'mp-meta', '等待其他求生者救援…'));
+    }
+    box.append(row);
+  }
+  box.append(el('p', 'hint', '救援成功雙方都有獎勵，救援者得貝殼幣 40。每日救援上限 10 次（今日 ' + (p.rescueDate === todayKey() ? (p.rescueCount || 0) : 0) + '/10）。'));
+
+  // 決鬥
+  box.append(el('h3', '', '決鬥'));
+  const incoming = Object.entries(MP.duels).filter(([, d]) => d && d.status === 'pending' && d.targetUid === MP.uid);
+  const outgoing = Object.entries(MP.duels).filter(([, d]) => d && d.status === 'pending' && d.challengerUid === MP.uid);
+  const recent = Object.entries(MP.duels)
+    .filter(([, d]) => d && d.status === 'done' && (d.challengerUid === MP.uid || d.targetUid === MP.uid))
+    .sort((a, b) => (Number(b[1].finishedAt) || 0) - (Number(a[1].finishedAt) || 0)).slice(0, 3);
+  if (!incoming.length && !outgoing.length && !recent.length) box.append(el('p', 'mp-empty', '在在線玩家列表撳「決鬥挑戰」，或參觀木筏時挑戰。勝者得貝殼幣 60。'));
+  for (const [id, d] of incoming) {
+    const row = el('div', 'mp-row');
+    const main = el('span', 'mp-main');
+    main.append(el('b', '', String(d.challengerName || '求生者').slice(0, 24) + ' 向你挑戰'));
+    main.append(el('div', 'mp-meta', '對方戰力 ' + (Number(d.challengerPower) || 0) + '｜你的戰力 ' + playerPower(p) + '｜接受後自動結算（戰力加隨機發揮）'));
+    row.append(main);
+    const acceptBtn = el('button', 'primary', '接受決鬥');
+    acceptBtn.onclick = () => mpRespondDuel(id, true);
+    const declineBtn = el('button', '', '婉拒');
+    declineBtn.onclick = () => mpRespondDuel(id, false);
+    row.append(acceptBtn, declineBtn);
+    box.append(row);
+  }
+  for (const [, d] of outgoing) {
+    box.append(el('div', 'mp-row', '已挑戰 ' + String(d.targetName || '求生者').slice(0, 24) + '，等待對方接受…'));
+  }
+  for (const [, d] of recent) {
+    box.append(el('div', 'mp-row', '最近決鬥：' + String(d.winnerName || '').slice(0, 24) + ' 擊敗 ' + String(d.loserName || '').slice(0, 24) + (d.winnerUid === MP.uid ? '（你勝出）' : '')));
+  }
+  box.append(el('p', 'hint', '你的戰績：勝 ' + (p.stats.duelsWon || 0) + ' 場｜敗 ' + (p.stats.duelsLost || 0) + ' 場。每日挑戰上限 5 次（今日 ' + (p.duelDate === todayKey() ? (p.duelCount || 0) : 0) + '/5），送禮上限 5 次（今日 ' + (p.giftDate === todayKey() ? (p.giftCount || 0) : 0) + '/5）。'));
+
+  // 公會
+  box.append(el('h3', '', '公會「漂流者互助會」'));
+  if (createForm) createForm.classList.toggle('hidden', !!p.guildId);
+  if (chatBox) chatBox.classList.toggle('hidden', !p.guildId);
+  if (p.guildId) {
+    const guild = MP.guilds[p.guildId] || {};
+    const members = guild.members && typeof guild.members === 'object' ? Object.entries(guild.members) : [];
+    box.append(el('p', '', '你的公會：「' + (p.guildName || String(guild.name || '').slice(0, 20)) + '」｜成員 ' + members.length + ' 人' + (guild.leaderUid === MP.uid ? '｜你是會長' : guild.leaderName ? '｜會長 ' + String(guild.leaderName).slice(0, 24) : '')));
+    if (members.length) {
+      const memberLine = el('p', 'hint', '成員：' + members.slice(0, 20).map(([uidKey, m]) => String((m && m.name) || '成員').slice(0, 24) + (uidKey === MP.uid ? '（你）' : '')).join('、') + (members.length > 20 ? ' 等' : ''));
+      box.append(memberLine);
+    }
+    const warehouse = guild.warehouse && typeof guild.warehouse === 'object' ? guild.warehouse : {};
+    box.append(el('p', '', '公會倉庫（提取每日上限 30 份，今日已提取 ' + (p.guildExtractDate === todayKey() ? (p.guildExtractAmount || 0) : 0) + '/30）：'));
+    for (const res of ['wood', 'water', 'food', 'coins']) {
+      const row = el('div', 'mp-row');
+      row.append(el('span', 'mp-main', RES_LABEL[res] + '：' + (Number(warehouse[res]) || 0) + '（你有 ' + (p.resources[res] || 0) + '）'));
+      const donateBtn = el('button', '', '捐獻 10');
+      donateBtn.onclick = () => mpGuildWarehouse(res, 1);
+      const extractBtn = el('button', '', '提取 10');
+      extractBtn.onclick = () => mpGuildWarehouse(res, -1);
+      row.append(donateBtn, extractBtn);
+      box.append(row);
+    }
+    const leaveBtn = el('button', 'danger', '退出公會');
+    leaveBtn.onclick = () => mpLeaveGuild();
+    box.append(leaveBtn);
+    renderGuildChat();
+  } else {
+    box.append(el('p', 'hint', '建立公會需貝殼幣 100，或加入現有公會：公會倉庫互助、公會聊天、遠征時成員在線助陣加傷。'));
+    const guildEntries = Object.entries(MP.guilds)
+      .filter(([, g]) => g && typeof g.name === 'string')
+      .sort((a, b) => (Number(b[1].createdAt) || 0) - (Number(a[1].createdAt) || 0));
+    if (!guildEntries.length) box.append(el('p', 'mp-empty', MP.uid ? '暫時未有公會，你可以建立第一個「漂流者互助會」。' : '連接中…'));
+    for (const [gid, g] of guildEntries.slice(0, 15)) {
+      const row = el('div', 'mp-row');
+      const main = el('span', 'mp-main');
+      main.append(el('b', '', String(g.name).slice(0, 24)));
+      const count = g.members ? Object.keys(g.members).length : 0;
+      main.append(el('div', 'mp-meta', '成員 ' + count + ' 人｜會長 ' + String(g.leaderName || '').slice(0, 24)));
+      row.append(main);
+      const btn = el('button', 'primary', '加入');
+      btn.onclick = () => mpJoinGuild(gid);
+      row.append(btn);
+      box.append(row);
+    }
+  }
+}
+
 function renderTrades() {
   const box = $('tradeList');
   if (!box) return;
@@ -2541,6 +3955,9 @@ setInterval(() => {
   if (lastDate !== clock.date) {
     lastDate = clock.date;
     ensureDailyQuests(S.player, true);
+    const sp = specialDay();
+    addLog('今日特殊日子：' + sp.name + '——' + sp.desc + ' 世界Boss 將於今晚 21:00–21:30（UTC+8）出現。', 'event');
+    if (typeof mpListenBoss === 'function') mpListenBoss();
     changed = true;
   }
   if (lastPhase !== clock.phase) {
@@ -2556,7 +3973,7 @@ setInterval(() => {
   if (!S) return;
   const p = S.player;
   let changed = survivalTick(p);
-  if (p.alive && p.autoFish && !p.encounter) {
+  if (p.alive && p.autoFish && !p.encounter && !p.expedition) {
     stageFishingResult(doFishing(p, true));
     stage.nextAutoAt = now() + 2500;
     changed = true;
@@ -2567,13 +3984,19 @@ setInterval(() => {
 // 舞台動畫節拍：進度條、拋竿/等待/上鈎狀態、收穫提示到期
 setInterval(() => { if (S) updateStage(); }, 200);
 
-// 技能冷卻倒數刷新（只在有冷卻時重繪，避免干擾操作）
+// 技能冷卻／buff／作物／Boss 倒數刷新
+let tickCount = 0;
 setInterval(() => {
   if (!S) return;
+  tickCount += 1;
   const p = S.player;
   const cooling = Object.values(p.skillReadyAt || {}).some((t) => t > now());
   if (cooling) render();
-}, 5000);
+  else {
+    renderWorld();
+    if (tickCount % 3 === 0) renderLife();
+  }
+}, 2000);
 
 
 // 離開頁面時保存最後上線時間，作離線結算依據
